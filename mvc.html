@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASP.NET Core MVC — Complete Hinglish Guide</title>
+<style>
+:root {
+  --bg0:#080c14;--bg1:#0d1220;--bg2:#111827;--bg3:#1a2235;--bg4:#1e2a40;
+  --border:#1e3050;--border2:#243860;
+  --text:#e2eaf8;--muted:#7a90b8;--hint:#3d5280;
+  --blue:#4da6ff;--blue2:#2d7dd2;--blue-glow:rgba(77,166,255,.15);
+  --green:#34d399;--green2:#059669;
+  --amber:#f59e0b;--amber2:#d97706;
+  --coral:#f87171;--coral2:#dc2626;
+  --purple:#a78bfa;--purple2:#7c3aed;
+  --teal:#2dd4bf;--pink:#f472b6;
+  --code:#0a0f1a;
+  --rad:10px;--rad2:6px;
+  --font-mono:'Cascadia Code','Fira Code','Consolas',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.75;min-height:100vh}
+
+/* ── HERO ── */
+.hero{position:relative;overflow:hidden;padding:52px 32px 44px;text-align:center;border-bottom:1px solid var(--border)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(45,100,200,.22),transparent)}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(77,166,255,.1);border:1px solid rgba(77,166,255,.25);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--blue);letter-spacing:.5px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(22px,4vw,36px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);font-size:15px;max-width:580px;margin:0 auto 20px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tag{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--muted)}
+
+/* ── SIDEBAR + LAYOUT ── */
+.app{display:flex;min-height:calc(100vh - 140px)}
+.sidebar{width:220px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bg1);border-right:1px solid var(--border);padding:12px 0}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.nav-section{padding:8px 14px 4px;font-size:10px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.8px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 14px;font-size:13px;color:var(--muted);cursor:pointer;transition:all .15s;border-left:2px solid transparent}
+.nav-item:hover{color:var(--text);background:rgba(77,166,255,.06)}
+.nav-item.active{color:var(--blue);background:rgba(77,166,255,.08);border-left-color:var(--blue)}
+.nav-item .num{min-width:20px;height:20px;border-radius:4px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--hint)}
+.nav-item.active .num{background:rgba(77,166,255,.2);color:var(--blue)}
+
+/* ── MAIN CONTENT ── */
+.main{flex:1;overflow-y:auto;padding:0}
+.section{display:none;padding:36px 40px;max-width:860px}
+.section.active{display:block}
+@media(max-width:700px){.sidebar{display:none}.section{padding:24px 18px}}
+
+/* ── TYPOGRAPHY ── */
+h2{font-size:24px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3}
+h2 .hl{color:var(--blue)}
+.section-sub{color:var(--muted);font-size:14px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;font-weight:600;color:var(--blue);margin:32px 0 10px;display:flex;align-items:center;gap:8px}
+h3::before{content:'';width:3px;height:17px;background:var(--blue);border-radius:2px;flex-shrink:0}
+h4{font-size:14px;font-weight:600;color:var(--amber);margin:20px 0 8px}
+p{color:#b8c8e0;margin-bottom:12px}
+strong{color:var(--text)}
+code{font-family:var(--font-mono);font-size:12.5px;background:rgba(77,166,255,.1);color:var(--blue);padding:1px 5px;border-radius:4px}
+ul{color:#b8c8e0;padding-left:20px;margin-bottom:12px}
+li{margin-bottom:4px}
+
+/* ── CODE BLOCKS ── */
+.code-wrap{position:relative;margin:14px 0}
+.code-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:8px 16px 0;background:var(--code);border-radius:var(--rad) var(--rad) 0 0;border:1px solid var(--border);border-bottom:none}
+pre{background:var(--code);border:1px solid var(--border);border-radius:var(--rad);padding:18px;overflow-x:auto;font-size:13px;line-height:1.7;font-family:var(--font-mono)}
+.code-label+pre{border-radius:0 0 var(--rad) var(--rad)}
+.k{color:#c792ea}.t{color:#82aaff}.s{color:#c3e88d}.c{color:#455a6e}.m{color:#f78c6c}.at{color:#ffcb6b}.n{color:#eeffff}.op{color:#89ddff}.r{color:#f07178}
+
+/* ── CARDS ── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad);padding:20px;margin:14px 0}
+.card-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:580px){.card-row{grid-template-columns:1fr}}
+.card-row.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:640px){.card-row.three{grid-template-columns:1fr}}
+
+/* ── MVC BOXES ── */
+.mvc-card{border-radius:var(--rad);padding:18px;text-align:center}
+.mvc-m{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25)}
+.mvc-v{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25)}
+.mvc-c{background:rgba(77,166,255,.08);border:1px solid rgba(77,166,255,.25)}
+.mvc-icon{font-size:28px;margin-bottom:10px}
+.mvc-name{font-size:16px;font-weight:700;margin-bottom:6px}
+.mvc-desc{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ── FLOW DIAGRAM ── */
+.flow{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rad);padding:20px;margin:16px 0}
+.flow-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.fbox{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad2);padding:6px 14px;font-size:13px;font-weight:500;white-space:nowrap}
+.fbox.ctrl{border-color:rgba(77,166,255,.5);color:var(--blue)}
+.fbox.view{border-color:rgba(52,211,153,.5);color:var(--green)}
+.fbox.model{border-color:rgba(248,113,113,.5);color:var(--coral)}
+.fbox.db{border-color:rgba(167,139,250,.5);color:var(--purple)}
+.fbox.user{border-color:rgba(245,158,11,.5);color:var(--amber)}
+.fbox.mw{border-color:rgba(45,212,191,.5);color:var(--teal)}
+.farr{color:var(--muted);font-size:16px}
+
+/* ── STEP LIST ── */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.snum{min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+.snum.b{background:rgba(77,166,255,.15);color:var(--blue);border:1px solid rgba(77,166,255,.3)}
+.snum.g{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+.snum.a{background:rgba(245,158,11,.15);color:var(--amber);border:1px solid rgba(245,158,11,.3)}
+.snum.r{background:rgba(248,113,113,.15);color:var(--coral);border:1px solid rgba(248,113,113,.3)}
+.snum.p{background:rgba(167,139,250,.15);color:var(--purple);border:1px solid rgba(167,139,250,.3)}
+.slabel{font-weight:600;color:var(--text);margin-bottom:3px;font-size:14px}
+.sdesc{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ── PILLS ── */
+.pill{display:inline-block;border-radius:5px;padding:1px 8px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.pill-get{background:rgba(52,211,153,.15);color:var(--green)}
+.pill-post{background:rgba(245,158,11,.15);color:var(--amber)}
+.pill-ctrl{background:rgba(77,166,255,.15);color:var(--blue)}
+.pill-view{background:rgba(52,211,153,.15);color:var(--green)}
+.pill-model{background:rgba(248,113,113,.15);color:var(--coral)}
+.pill-new{background:rgba(167,139,250,.15);color:var(--purple)}
+
+/* ── TIPS ── */
+.tip{border-radius:var(--rad2);padding:12px 16px;margin:14px 0;font-size:14px;border-left:3px solid}
+.tip-blue{background:rgba(77,166,255,.07);border-color:var(--blue);color:#93c5fd}
+.tip-green{background:rgba(52,211,153,.07);border-color:var(--green);color:#6ee7b7}
+.tip-amber{background:rgba(245,158,11,.07);border-color:var(--amber);color:#fde68a}
+.tip-coral{background:rgba(248,113,113,.07);border-color:var(--coral);color:#fca5a5}
+
+/* ── INTERVIEW Q ── */
+.iq{background:var(--bg3);border-radius:var(--rad);padding:16px 18px;margin:10px 0;border-left:3px solid var(--purple)}
+.iq-q{font-weight:700;color:var(--purple);margin-bottom:8px;font-size:14px}
+.iq-a{font-size:13px;color:#b8c8e0;line-height:1.65}
+
+/* ── TABLE ── */
+.gtable{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+.gtable th{background:var(--bg3);color:var(--muted);font-weight:600;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+.gtable td{padding:10px 14px;border-bottom:1px solid var(--border);color:#b8c8e0;vertical-align:top}
+.gtable tr:last-child td{border-bottom:none}
+
+/* ── VIEW CARDS ── */
+.vcards{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.vcard{background:var(--bg3);border-radius:var(--rad2);padding:12px 16px;border-left:3px solid}
+.vcard-title{font-weight:600;font-size:14px;margin-bottom:3px}
+.vcard-desc{font-size:12px;color:var(--muted)}
+
+/* ── FOLDER TREE ── */
+.tree{background:var(--code);border:1px solid var(--border);border-radius:var(--rad);padding:18px;font-family:var(--font-mono);font-size:13px;line-height:1.8;margin:14px 0}
+.tr{color:var(--blue)}.tf{color:var(--green)}.tc{color:var(--muted)}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:11px;color:var(--muted);margin:2px}
+
+/* ── MOBILE NAV ── */
+.mob-nav{display:none;overflow-x:auto;background:var(--bg1);border-bottom:1px solid var(--border);padding:8px 12px;gap:6px}
+@media(max-width:700px){.mob-nav{display:flex}}
+.mob-btn{white-space:nowrap;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--muted);cursor:pointer}
+.mob-btn.active{background:rgba(77,166,255,.15);border-color:rgba(77,166,255,.4);color:var(--blue)}
+
+/* ── HIGHLIGHT ROW ── */
+.hl-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.hl-box{flex:1;min-width:140px;background:var(--bg3);border-radius:var(--rad2);padding:14px;border-top:2px solid}
+
+/* ── LIFECYCLE ── */
+.lifecycle{display:flex;flex-direction:column;gap:4px;margin:16px 0}
+.lc-step{display:flex;align-items:stretch;gap:0}
+.lc-line{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0}
+.lc-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:14px}
+.lc-con{flex:1;height:100%;border-left:2px dashed var(--border2);margin-left:5px;margin-top:0}
+.lc-body{flex:1;padding:6px 0 10px 12px}
+.lc-title{font-weight:600;font-size:14px;margin-bottom:2px}
+.lc-sub{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">📚 Complete Guide</div>
+  <h1>ASP.NET Core <span>MVC</span> — Beginner to Advanced</h1>
+  <p>Simple Hinglish me samjho — Model, View, Controller se lekar Authentication, EF Core, DI, aur Interview Prep tak</p>
+  <div class="tags">
+    <span class="tag">🇮🇳 Hinglish</span>
+    <span class="tag">💻 Real Code</span>
+    <span class="tag">🗄️ EF Core</span>
+    <span class="tag">🔐 Auth</span>
+    <span class="tag">🎯 Interview Ready</span>
+    <span class="tag">🚀 13 Topics</span>
+  </div>
+</div>
+
+<!-- Mobile nav -->
+<div class="mob-nav" id="mobNav"></div>
+
+<div class="app">
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="nav-section">Core Concepts</div>
+  <div class="nav-item active" onclick="show('s1')"><span class="num">1</span> MVC Architecture</div>
+  <div class="nav-item" onclick="show('s2')"><span class="num">2</span> Project Setup</div>
+  <div class="nav-item" onclick="show('s3')"><span class="num">3</span> Controllers</div>
+  <div class="nav-item" onclick="show('s4')"><span class="num">4</span> Views & Razor</div>
+  <div class="nav-item" onclick="show('s5')"><span class="num">5</span> Models</div>
+  <div class="nav-section">Operations</div>
+  <div class="nav-item" onclick="show('s6')"><span class="num">6</span> CRUD Operations</div>
+  <div class="nav-item" onclick="show('s7')"><span class="num">7</span> Forms & Binding</div>
+  <div class="nav-item" onclick="show('s8')"><span class="num">8</span> Database / EF Core</div>
+  <div class="nav-section">Advanced</div>
+  <div class="nav-item" onclick="show('s9')"><span class="num">9</span> Advanced Concepts</div>
+  <div class="nav-item" onclick="show('s10')"><span class="num">10</span> Auth & Authorization</div>
+  <div class="nav-section">Career</div>
+  <div class="nav-item" onclick="show('s11')"><span class="num">11</span> Best Practices</div>
+  <div class="nav-item" onclick="show('s12')"><span class="num">12</span> Interview Prep</div>
+  <div class="nav-item" onclick="show('s13')"><span class="num">13</span> Real Project Flow</div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════
+     SECTION 1 — MVC ARCHITECTURE
+══════════════════════════════════ -->
+<div id="s1" class="section active">
+  <h2>🏛️ MVC <span class="hl">Architecture</span> Basics</h2>
+  <p class="section-sub">MVC kya hai, kyun use hota hai, aur teeno layers ka role kya hai — ekdum basics se shuru karte hain</p>
+
+  <h3>MVC kya hai?</h3>
+  <p><strong>MVC = Model + View + Controller</strong> — ye ek <strong>design pattern</strong> hai jo application ko 3 alag responsibilities me todta hai. Iska fayda ye hai ki code organized rehta hai, maintain karna aasan hota hai, aur team me alag log alag parts pe kaam kar sakte hain.</p>
+  <p>Sochho ek restaurant ka example: <strong>Waiter (Controller)</strong> order leta hai, <strong>Chef (Model)</strong> khana banata hai, <strong>Plate + Presentation (View)</strong> customer ke saamne aati hai. Teen kaam, teen log, koi confusion nahi.</p>
+
+  <div class="card-row three">
+    <div class="mvc-card mvc-m">
+      <div class="mvc-icon">📦</div>
+      <div class="mvc-name" style="color:var(--coral)">Model</div>
+      <div class="mvc-desc">Data ka blueprint. Database se baat karta hai. Business rules yahan hoti hain.</div>
+    </div>
+    <div class="mvc-card mvc-v">
+      <div class="mvc-icon">🖥️</div>
+      <div class="mvc-name" style="color:var(--green)">View</div>
+      <div class="mvc-desc">User ko dikhta hai. HTML + Razor. Sirf display karta hai — sochta nahi.</div>
+    </div>
+    <div class="mvc-card mvc-c">
+      <div class="mvc-icon">⚙️</div>
+      <div class="mvc-name" style="color:var(--blue)">Controller</div>
+      <div class="mvc-desc">Traffic police. Request receive karta hai, Model se data leta hai, View ko deta hai.</div>
+    </div>
+  </div>
+
+  <h3>MVC kyun use karte hain?</h3>
+  <div class="card-row">
+    <div class="card">
+      <h4>✅ Benefits</h4>
+      <ul>
+        <li><strong>Separation of Concerns</strong> — har part ka alag kaam</li>
+        <li><strong>Testable</strong> — Controller ko alag se test kar sakte ho</li>
+        <li><strong>Maintainable</strong> — UI change karne ke liye sirf View touch karo</li>
+        <li><strong>Team-friendly</strong> — Designer View pe, Dev Controller pe</li>
+        <li><strong>Scalable</strong> — bada project easily grow hota hai</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🆚 MVC vs Other Patterns</h4>
+      <ul>
+        <li><strong>Web Forms (old)</strong> — Page-centric, testing mushkil</li>
+        <li><strong>Razor Pages</strong> — Page-model per file, simpler for small apps</li>
+        <li><strong>MVC</strong> — Full control, complex apps ke liye best</li>
+        <li><strong>Web API</strong> — Views nahi hote, sirf JSON data</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Request ka Complete Lifecycle</h3>
+  <p>Jab user browser me URL type karta hai, kya hota hai step by step:</p>
+
+  <div class="lifecycle">
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot" style="background:var(--amber)"></div><div class="lc-con"></div></div>
+      <div class="lc-body"><div class="lc-title" style="color:var(--amber)">1. Browser Request</div><div class="lc-sub">User ne <code>https://myapp.com/Students/Index</code> type kiya — HTTP GET request bani</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot" style="background:var(--teal)"></div><div class="lc-con"></div></div>
+      <div class="lc-body"><div class="lc-title" style="color:var(--teal)">2. Middleware Pipeline</div><div class="lc-sub">Request sabse pehle Middleware se guzarti hai — Authentication check, Logging, HTTPS redirect, etc.</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot" style="background:var(--blue)"></div><div class="lc-con"></div></div>
+      <div class="lc-body"><div class="lc-title" style="color:var(--blue)">3. Routing</div><div class="lc-sub">URL pattern match hota hai: <code>/Students/Index</code> → <code>StudentsController</code> ka <code>Index()</code> action</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot" style="background:var(--purple)"></div><div class="lc-con"></div></div>
+      <div class="lc-body"><div class="lc-title" style="color:var(--purple)">4. Controller Action</div><div class="lc-sub">Action method execute hoti hai — business logic chalti hai, Model se data liya jaata hai</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot" style="background:var(--coral)"></div><div class="lc-con"></div></div>
+      <div class="lc-body"><div class="lc-title" style="color:var(--coral)">5. Model Access</div><div class="lc-sub">DbContext ke zariye database se data fetch hota hai — SQL query execute</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot" style="background:var(--green)"></div><div class="lc-con"></div></div>
+      <div class="lc-body"><div class="lc-title" style="color:var(--green)">6. View Rendering</div><div class="lc-sub">Razor engine <code>.cshtml</code> file process karta hai — C# code chalta hai, HTML banta hai</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot" style="background:var(--amber)"></div></div>
+      <div class="lc-body"><div class="lc-title" style="color:var(--amber)">7. HTTP Response</div><div class="lc-sub">Generated HTML, CSS, JS browser ko bheja jaata hai — user ko page dikhta hai</div></div>
+    </div>
+  </div>
+
+  <div class="flow" style="margin-top:20px">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Complete Request → Response Flow</div>
+    <div class="flow-row">
+      <div class="fbox user">👤 Browser</div><div class="farr">→</div>
+      <div class="fbox mw">🔒 Middleware</div><div class="farr">→</div>
+      <div class="fbox ctrl">🗺️ Router</div><div class="farr">→</div>
+      <div class="fbox ctrl">⚙️ Controller</div>
+    </div>
+    <div style="text-align:center;color:var(--muted);font-size:20px;padding:4px 0">↕</div>
+    <div class="flow-row" style="justify-content:flex-end">
+      <div class="fbox user">📄 HTML Response</div><div class="farr">←</div>
+      <div class="fbox view">🖥️ Razor View</div><div class="farr">←</div>
+      <div class="fbox ctrl">📤 return View(data)</div><div class="farr">←</div>
+      <div class="fbox db">🗄️ Database</div>
+    </div>
+  </div>
+
+  <div class="tip tip-blue">💡 <strong>Key Insight:</strong> Controller kabhi directly View se baat nahi karta directly. Data Model se aata hai, Controller usse View ko deta hai. Teen layers ka yahi "separation" hai jo MVC ko powerful banata hai.</div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 2 — PROJECT SETUP
+══════════════════════════════════ -->
+<div id="s2" class="section">
+  <h2>📁 Project <span class="hl">Setup</span> & Structure</h2>
+  <p class="section-sub">Naya ASP.NET Core MVC project banane ke baad kya kya hota hai, kaunsa folder kya kaam karta hai</p>
+
+  <h3>Project Banao — Commands</h3>
+  <div class="code-wrap">
+    <div class="code-label">Terminal / Command Line</div>
+    <pre><code><span class="c"># Naya MVC project banao</span>
+<span class="n">dotnet new mvc -n StudentApp</span>
+<span class="n">cd StudentApp</span>
+
+<span class="c"># EF Core packages add karo</span>
+<span class="n">dotnet add package Microsoft.EntityFrameworkCore.SqlServer</span>
+<span class="n">dotnet add package Microsoft.EntityFrameworkCore.Tools</span>
+
+<span class="c"># Project run karo</span>
+<span class="n">dotnet run</span></code></pre>
+  </div>
+
+  <h3>Folder Structure — Har Folder ka Kaam</h3>
+  <div class="tree">
+<span class="tr">StudentApp/</span>
+├── <span class="tr">Controllers/</span>          <span class="tc">← Saare controllers yahan</span>
+│   └── <span class="tf">HomeController.cs</span>   <span class="tc">← Default controller</span>
+│   └── <span class="tf">StudentsController.cs</span>
+├── <span class="tr">Models/</span>               <span class="tc">← Data classes + ViewModels</span>
+│   └── <span class="tf">Student.cs</span>
+│   └── <span class="tf">ErrorViewModel.cs</span>
+├── <span class="tr">Views/</span>                <span class="tc">← Saari .cshtml files</span>
+│   ├── <span class="tr">Home/</span>             <span class="tc">← HomeController ke views</span>
+│   │   └── <span class="tf">Index.cshtml</span>
+│   ├── <span class="tr">Students/</span>         <span class="tc">← StudentsController ke views</span>
+│   │   ├── <span class="tf">Index.cshtml</span>
+│   │   ├── <span class="tf">Create.cshtml</span>
+│   │   ├── <span class="tf">Edit.cshtml</span>
+│   │   ├── <span class="tf">Delete.cshtml</span>
+│   │   └── <span class="tf">Details.cshtml</span>
+│   └── <span class="tr">Shared/</span>           <span class="tc">← Shared layouts + partials</span>
+│       ├── <span class="tf">_Layout.cshtml</span>  <span class="tc">← Master template (har page pe)</span>
+│       ├── <span class="tf">_ValidationScripts.cshtml</span>
+│       └── <span class="tf">Error.cshtml</span>
+├── <span class="tr">wwwroot/</span>              <span class="tc">← Static files (CSS, JS, images)</span>
+│   ├── <span class="tr">css/</span>
+│   ├── <span class="tr">js/</span>
+│   └── <span class="tr">lib/</span>              <span class="tc">← Bootstrap, jQuery, etc.</span>
+├── <span class="tr">Data/</span>                 <span class="tc">← DbContext (tum banate ho)</span>
+│   └── <span class="tf">AppDbContext.cs</span>
+├── <span class="tf">Program.cs</span>            <span class="tc">← App ka entry point — services register</span>
+├── <span class="tf">appsettings.json</span>      <span class="tc">← Config — DB connection string</span>
+└── <span class="tf">StudentApp.csproj</span>     <span class="tc">← Project file — packages list</span>
+  </div>
+
+  <h3>Program.cs — App ka Dil</h3>
+  <p>Ye file app start hone pe sabse pehle chalta hai — services register hote hain aur pipeline configure hoti hai:</p>
+  <div class="code-wrap">
+    <div class="code-label">Program.cs</div>
+    <pre><code><span class="k">var</span> <span class="n">builder = WebApplication.</span><span class="m">CreateBuilder</span><span class="n">(args);</span>
+
+<span class="c">// ── SERVICES REGISTER ──────────────────────────────</span>
+<span class="c">// MVC Controllers + Views support add karo</span>
+<span class="n">builder.Services.</span><span class="m">AddControllersWithViews</span><span class="n">();</span>
+
+<span class="c">// Database (EF Core) register karo</span>
+<span class="n">builder.Services.</span><span class="m">AddDbContext</span><span class="n">&lt;</span><span class="t">AppDbContext</span><span class="n">&gt;(options =&gt;</span>
+    <span class="n">options.</span><span class="m">UseSqlServer</span><span class="n">(</span>
+        <span class="n">builder.Configuration.</span><span class="m">GetConnectionString</span><span class="n">(</span><span class="s">"DefaultConnection"</span><span class="n">)));</span>
+
+<span class="k">var</span> <span class="n">app = builder.</span><span class="m">Build</span><span class="n">();</span>
+
+<span class="c">// ── MIDDLEWARE PIPELINE ────────────────────────────</span>
+<span class="k">if</span> <span class="n">(!app.Environment.</span><span class="m">IsDevelopment</span><span class="n">())</span>
+    <span class="n">app.</span><span class="m">UseExceptionHandler</span><span class="n">(</span><span class="s">"/Home/Error"</span><span class="n">);</span>
+
+<span class="n">app.</span><span class="m">UseHttpsRedirection</span><span class="n">();</span>   <span class="c">// HTTP → HTTPS</span>
+<span class="n">app.</span><span class="m">UseStaticFiles</span><span class="n">();         </span><span class="c">// wwwroot serve karo</span>
+<span class="n">app.</span><span class="m">UseRouting</span><span class="n">();              </span><span class="c">// Routing enable</span>
+<span class="n">app.</span><span class="m">UseAuthentication</span><span class="n">();      </span><span class="c">// Login check</span>
+<span class="n">app.</span><span class="m">UseAuthorization</span><span class="n">();       </span><span class="c">// Permission check</span>
+
+<span class="c">// Default route pattern: /Controller/Action/Id</span>
+<span class="n">app.</span><span class="m">MapControllerRoute</span><span class="n">(</span>
+    <span class="n">name: </span><span class="s">"default"</span><span class="n">,</span>
+    <span class="n">pattern: </span><span class="s">"{controller=Home}/{action=Index}/{id?}"</span><span class="n">);</span>
+
+<span class="n">app.</span><span class="m">Run</span><span class="n">();</span></code></pre>
+  </div>
+
+  <h3>Routing — URL se Controller tak</h3>
+  <div class="card">
+    <p>Default route pattern: <code>{controller=Home}/{action=Index}/{id?}</code></p>
+    <table class="gtable">
+      <tr><th>URL</th><th>Controller</th><th>Action</th><th>Id</th></tr>
+      <tr><td><code>/</code></td><td>Home</td><td>Index</td><td>—</td></tr>
+      <tr><td><code>/Students</code></td><td>Students</td><td>Index</td><td>—</td></tr>
+      <tr><td><code>/Students/Create</code></td><td>Students</td><td>Create</td><td>—</td></tr>
+      <tr><td><code>/Students/Edit/5</code></td><td>Students</td><td>Edit</td><td>5</td></tr>
+      <tr><td><code>/Students/Delete/3</code></td><td>Students</td><td>Delete</td><td>3</td></tr>
+    </table>
+  </div>
+
+  <div class="tip tip-amber">⚠️ <strong>Naming Convention:</strong> Controller ka naam hamesha "Controller" se end hona chahiye — <code>StudentsController</code>. Aur Views folder me Controller ke naam ka folder hona chahiye — <code>Views/Students/</code>. Ye convention follow karne se ASP.NET automatically views dhundta hai.</div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 3 — CONTROLLERS
+══════════════════════════════════ -->
+<div id="s3" class="section">
+  <h2>⚙️ <span class="hl">Controllers</span></h2>
+  <p class="section-sub">Controller kya hota hai, Action methods ka role, GET vs POST, IActionResult, aur Routing sab detail me</p>
+
+  <h3>Controller kya hota hai?</h3>
+  <p>Controller ek C# class hai jo <code>Controller</code> ya <code>ControllerBase</code> se inherit karti hai. Iska kaam hai incoming HTTP requests handle karna. Har public method jo <code>IActionResult</code> return kare wo ek <strong>Action Method</strong> hai.</p>
+
+  <div class="code-wrap">
+    <div class="code-label">Controllers/StudentsController.cs — Basic Structure</div>
+    <pre><code><span class="k">using</span> <span class="n">Microsoft.AspNetCore.Mvc;</span>
+
+<span class="k">namespace</span> <span class="n">StudentApp.Controllers</span>
+<span class="n">{</span>
+    <span class="k">public class</span> <span class="t">StudentsController</span> <span class="n">: </span><span class="t">Controller</span>
+    <span class="n">{                               </span><span class="c">// ↑ Controller base class se inherit</span>
+
+        <span class="c">// ACTION METHOD — URL: /Students/Index ya /Students</span>
+        <span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Index</span><span class="n">()</span>
+        <span class="n">{</span>
+            <span class="k">return</span> <span class="m">View</span><span class="n">();  </span><span class="c">// Views/Students/Index.cshtml dhundega</span>
+        <span class="n">}</span>
+
+        <span class="c">// URL me se id parameter automatically bind hoga</span>
+        <span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Details</span><span class="n">(</span><span class="k">int</span> <span class="n">id)</span>
+        <span class="n">{</span>
+            <span class="k">return</span> <span class="m">View</span><span class="n">();</span>
+        <span class="n">}</span>
+    <span class="n">}</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <h3>IActionResult — Return Types</h3>
+  <p>Har Action method kuch return karta hai. <code>IActionResult</code> ek interface hai — iske many implementations hain:</p>
+
+  <table class="gtable">
+    <tr><th>Return Type</th><th>Method</th><th>Kab use karo</th></tr>
+    <tr><td><code>ViewResult</code></td><td><code>return View()</code></td><td>Normal page render karo</td></tr>
+    <tr><td><code>RedirectResult</code></td><td><code>return Redirect("/home")</code></td><td>Kisi URL pe redirect karo</td></tr>
+    <tr><td><code>RedirectToActionResult</code></td><td><code>return RedirectToAction("Index")</code></td><td>Kisi Action pe redirect karo</td></tr>
+    <tr><td><code>JsonResult</code></td><td><code>return Json(data)</code></td><td>AJAX ke liye JSON bhejo</td></tr>
+    <tr><td><code>NotFoundResult</code></td><td><code>return NotFound()</code></td><td>404 error</td></tr>
+    <tr><td><code>BadRequestResult</code></td><td><code>return BadRequest()</code></td><td>400 error — invalid input</td></tr>
+    <tr><td><code>FileResult</code></td><td><code>return File(...)</code></td><td>File download</td></tr>
+    <tr><td><code>ContentResult</code></td><td><code>return Content("text")</code></td><td>Plain text ya HTML string</td></tr>
+  </table>
+
+  <h3>GET vs POST — Fundamental Fark</h3>
+  <div class="card-row">
+    <div class="card">
+      <h4 style="color:var(--green)">🟢 GET Request</h4>
+      <ul>
+        <li>Data <strong>sirf retrieve</strong> karta hai</li>
+        <li>URL me data dikhta hai: <code>/Students?name=Rahul</code></li>
+        <li>Browser history me save hota hai</li>
+        <li>Bookmark ho sakta hai</li>
+        <li>Forms dikhaane ke liye use karo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--amber)">🟡 POST Request</h4>
+      <ul>
+        <li>Data <strong>submit/change</strong> karta hai</li>
+        <li>Data URL me nahi dikhta — request body me hota hai</li>
+        <li>Sensitive data (passwords) ke liye use karo</li>
+        <li>Create, Update, Delete ke liye hamesha POST</li>
+        <li>Refresh pe "resubmit form?" warning aati hai</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">GET + POST ka example ek saath</div>
+    <pre><code><span class="c">// GET: /Students/Create → Empty form dikhao</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Create</span><span class="n">()</span>
+<span class="n">{</span>
+    <span class="k">return</span> <span class="m">View</span><span class="n">();  </span><span class="c">// Sirf form render karo — DB nahi touch karo</span>
+<span class="n">}</span>
+
+<span class="c">// POST: /Students/Create → Form submit hua</span>
+<span class="at">[HttpPost]</span>
+<span class="at">[ValidateAntiForgeryToken]</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Create</span><span class="n">(</span><span class="t">Student</span> <span class="n">student)</span>
+<span class="n">{</span>
+    <span class="k">if</span> <span class="n">(ModelState.IsValid)</span>
+    <span class="n">{</span>
+        <span class="c">// DB me save karo</span>
+        <span class="k">return</span> <span class="m">RedirectToAction</span><span class="n">(</span><span class="s">"Index"</span><span class="n">);</span>
+    <span class="n">}</span>
+    <span class="k">return</span> <span class="m">View</span><span class="n">(student);  </span><span class="c">// Errors ke saath form dobara dikhao</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <h3>Routing — 2 Tarike</h3>
+  <div class="card-row">
+    <div class="card">
+      <h4>1. Conventional Routing (Program.cs me)</h4>
+      <div class="code-wrap" style="margin:8px 0 0">
+        <pre style="margin:0"><code><span class="n">app.</span><span class="m">MapControllerRoute</span><span class="n">(</span>
+    <span class="n">name: </span><span class="s">"default"</span><span class="n">,</span>
+    <span class="n">pattern: </span><span class="s">"{controller=Home}/{action=Index}/{id?}"</span>
+<span class="n">);</span>
+<span class="c">// /Students/Edit/5 → Edit(5)</span></code></pre>
+      </div>
+    </div>
+    <div class="card">
+      <h4>2. Attribute Routing (Controller pe)</h4>
+      <div class="code-wrap" style="margin:8px 0 0">
+        <pre style="margin:0"><code><span class="at">[Route("api/students")]</span>
+<span class="k">public class</span> <span class="t">StudentsController</span> <span class="n">: </span><span class="t">Controller</span>
+<span class="n">{</span>
+    <span class="at">[HttpGet("{id}")]</span>
+    <span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Get</span><span class="n">(</span><span class="k">int</span> <span class="n">id) {...}</span>
+<span class="n">}</span>
+<span class="c">// GET /api/students/5</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h3>Controller me Data Pass karne ke Tarike</h3>
+  <div class="code-wrap">
+    <div class="code-label">ViewData, ViewBag, TempData — comparison</div>
+    <pre><code><span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Index</span><span class="n">()</span>
+<span class="n">{</span>
+    <span class="c">// ViewData — dictionary, manual casting chahiye</span>
+    <span class="n">ViewData[</span><span class="s">"Title"</span><span class="n">] = </span><span class="s">"Students List"</span><span class="n">;</span>
+
+    <span class="c">// ViewBag — dynamic, no casting needed (internally ViewData hi hai)</span>
+    <span class="n">ViewBag.TotalCount = </span><span class="m">25</span><span class="n">;</span>
+
+    <span class="c">// TempData — redirect ke baad bhi survive karta hai (cookie/session)</span>
+    <span class="n">TempData[</span><span class="s">"SuccessMsg"</span><span class="n">] = </span><span class="s">"Student saved successfully!"</span><span class="n">;</span>
+
+    <span class="c">// BEST: Strongly typed model pass karo</span>
+    <span class="k">var</span> <span class="n">students = _context.Students.</span><span class="m">ToList</span><span class="n">();</span>
+    <span class="k">return</span> <span class="m">View</span><span class="n">(students);</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <div class="tip tip-blue">💡 <strong>Best Practice:</strong> Data pass karne ke liye hamesha <strong>strongly typed model</strong> prefer karo — <code>return View(students)</code>. ViewBag/ViewData ke liye sirf small extra data (page title, messages) use karo. Type safety milti hai aur IntelliSense kaam karta hai.</div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 4 — VIEWS & RAZOR
+══════════════════════════════════ -->
+<div id="s4" class="section">
+  <h2>🖥️ Views & <span class="hl">Razor</span> Syntax</h2>
+  <p class="section-sub">View kya hota hai, Razor syntax, Layout, Partial Views, ViewImports, aur ViewStart</p>
+
+  <h3>View kya hota hai?</h3>
+  <p>View ek <code>.cshtml</code> file hoti hai — C# + HTML ka mix. Razor Engine is file ko process karta hai aur pure HTML generate karta hai jo browser ko bheja jaata hai.</p>
+
+  <div class="tip tip-green">✅ View sirf <strong>display</strong> karta hai. Database queries, business logic — ye sab Controller ka kaam hai. View me sirf <code>@Model.Name</code> jaisi cheezein hoti hain.</div>
+
+  <h3>Razor Syntax — Basics</h3>
+  <div class="code-wrap">
+    <div class="code-label">Razor syntax cheatsheet</div>
+    <pre><code><span class="c">@* Ye Razor comment hai — HTML me nahi aata *@</span>
+
+<span class="c">@* 1. Variable print karo *@</span>
+<span class="n">&lt;p&gt;</span><span class="at">@Model.Name</span><span class="n">&lt;/p&gt;</span>
+<span class="n">&lt;p&gt;</span><span class="at">@DateTime.Now.Year</span><span class="n">&lt;/p&gt;</span>
+
+<span class="c">@* 2. If-else *@</span>
+<span class="at">@if (Model.Age >= 18)</span>
+<span class="n">{</span>
+    <span class="n">&lt;span&gt;Adult&lt;/span&gt;</span>
+<span class="n">}</span>
+<span class="k">else</span>
+<span class="n">{</span>
+    <span class="n">&lt;span&gt;Minor&lt;/span&gt;</span>
+<span class="n">}</span>
+
+<span class="c">@* 3. Foreach loop *@</span>
+<span class="at">@foreach (var student in Model)</span>
+<span class="n">{</span>
+    <span class="n">&lt;tr&gt;&lt;td&gt;</span><span class="at">@student.Name</span><span class="n">&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="n">}</span>
+
+<span class="c">@* 4. C# code block *@</span>
+<span class="at">@{</span>
+    <span class="k">var</span> <span class="n">greeting = </span><span class="s">"Namaste"</span><span class="n">;</span>
+    <span class="n">ViewData[</span><span class="s">"Title"</span><span class="n">] = </span><span class="s">"Students"</span><span class="n">;</span>
+<span class="at">}</span>
+<span class="n">&lt;h1&gt;</span><span class="at">@greeting</span><span class="n"> World&lt;/h1&gt;</span>
+
+<span class="c">@* 5. HTML encode (safe) vs Raw (unsafe) *@</span>
+<span class="n">&lt;p&gt;</span><span class="at">@Model.Name</span><span class="n">&lt;/p&gt;           </span><span class="c">@* HTML encode — safe *@</span>
+<span class="n">&lt;p&gt;</span><span class="at">@Html.Raw(Model.Bio)</span><span class="n">&lt;/p&gt;  </span><span class="c">@* Raw HTML — trusted content ke liye *@</span>
+
+<span class="c">@* 6. Tag Helpers (modern way) *@</span>
+<span class="n">&lt;a asp-controller=</span><span class="s">"Students"</span> <span class="n">asp-action=</span><span class="s">"Edit"</span> <span class="n">asp-route-id=</span><span class="s">"@student.Id"</span><span class="n">&gt;Edit&lt;/a&gt;</span>
+<span class="c">@* Generates: &lt;a href="/Students/Edit/5"&gt;Edit&lt;/a&gt; *@</span></code></pre>
+  </div>
+
+  <h3>Layout — Master Template</h3>
+  <p><code>_Layout.cshtml</code> ek master template hai — header, footer, nav — jo har page pe same rehta hai. Individual views sirf content provide karte hain.</p>
+
+  <div class="code-wrap">
+    <div class="code-label">Views/Shared/_Layout.cshtml</div>
+    <pre><code><span class="n">&lt;!DOCTYPE html&gt;</span>
+<span class="n">&lt;html&gt;</span>
+<span class="n">&lt;head&gt;</span>
+    <span class="n">&lt;title&gt;</span><span class="at">@ViewData["Title"]</span><span class="n"> - StudentApp&lt;/title&gt;</span>
+    <span class="n">&lt;link rel=</span><span class="s">"stylesheet"</span><span class="n"> href=</span><span class="s">"~/lib/bootstrap/css/bootstrap.min.css"</span><span class="n">/&gt;</span>
+<span class="n">&lt;/head&gt;</span>
+<span class="n">&lt;body&gt;</span>
+    <span class="c">@* Shared navigation bar *@</span>
+    <span class="n">&lt;nav&gt;...&lt;/nav&gt;</span>
+
+    <span class="c">@* Individual page ka content yahan inject hoga *@</span>
+    <span class="n">&lt;main&gt;</span>
+        <span class="at">@RenderBody()</span>
+    <span class="n">&lt;/main&gt;</span>
+
+    <span class="c">@* Optional sections — specific pages inject kar sakti hain *@</span>
+    <span class="at">@RenderSection("Scripts", required: false)</span>
+<span class="n">&lt;/body&gt;</span>
+<span class="n">&lt;/html&gt;</span></code></pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Views/Students/Index.cshtml — Layout use karna</div>
+    <pre><code><span class="at">@{</span>
+    <span class="n">Layout = </span><span class="s">"_Layout"</span><span class="n">;</span>       <span class="c">// Kaunsa layout use karo</span>
+    <span class="n">ViewData[</span><span class="s">"Title"</span><span class="n">] = </span><span class="s">"Students"</span><span class="n">;</span>
+<span class="at">}</span>
+
+<span class="c">@* Ye content _Layout ke @RenderBody() me inject hoga *@</span>
+<span class="n">&lt;h1&gt;Student List&lt;/h1&gt;</span>
+
+<span class="c">@* Script section inject karo agar chahiye *@</span>
+<span class="at">@section Scripts {</span>
+    <span class="n">&lt;script&gt;console.log('Page loaded');&lt;/script&gt;</span>
+<span class="at">}</span></code></pre>
+  </div>
+
+  <h3>_ViewStart.cshtml — Default Layout</h3>
+  <div class="code-wrap">
+    <div class="code-label">Views/_ViewStart.cshtml</div>
+    <pre><code><span class="at">@{</span>
+    <span class="c">// Ye default layout set karta hai sabhi views ke liye</span>
+    <span class="c">// Har view me manually Layout = "_Layout" nahi likhna padta</span>
+    <span class="n">Layout = </span><span class="s">"_Layout"</span><span class="n">;</span>
+<span class="at">}</span></code></pre>
+  </div>
+
+  <h3>_ViewImports.cshtml — Global Imports</h3>
+  <div class="code-wrap">
+    <div class="code-label">Views/_ViewImports.cshtml</div>
+    <pre><code><span class="c">@* Ye har view me automatically include hota hai *@</span>
+<span class="at">@using StudentApp.Models</span>   <span class="c">@* Taaki har view me @using likhna na pade *@</span>
+<span class="at">@using StudentApp.ViewModels</span>
+<span class="at">@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers</span>
+<span class="c">@* ↑ Tag Helpers enable karo (asp-for, asp-action etc.) *@</span></code></pre>
+  </div>
+
+  <h3>Partial Views — Reusable Components</h3>
+  <p>Partial view ek chhota view hota hai jo kisi bade view ke andar render hota hai — reusable UI component ki tarah.</p>
+
+  <div class="code-wrap">
+    <div class="code-label">Views/Shared/_StudentCard.cshtml (Partial View)</div>
+    <pre><code><span class="at">@model Student</span>
+<span class="n">&lt;div class=</span><span class="s">"card"</span><span class="n">&gt;</span>
+    <span class="n">&lt;h5&gt;</span><span class="at">@Model.Name</span><span class="n">&lt;/h5&gt;</span>
+    <span class="n">&lt;p&gt;</span><span class="at">@Model.Email</span><span class="n">&lt;/p&gt;</span>
+<span class="n">&lt;/div&gt;</span>
+
+<span class="c">@* Kisi bhi View me use karo: *@</span>
+<span class="n">&lt;partial name=</span><span class="s">"_StudentCard"</span><span class="n"> model=</span><span class="s">"@student"</span><span class="n"> /&gt;</span>
+<span class="c">@* Ya: @await Html.PartialAsync("_StudentCard", student) *@</span></code></pre>
+  </div>
+
+  <h3>Strongly Typed Views — Best Approach</h3>
+  <div class="code-wrap">
+    <div class="code-label">Strongly typed view example</div>
+    <pre><code><span class="c">@* Top line batati hai ki is View ko kaunsa Model milega *@</span>
+<span class="at">@model IEnumerable&lt;StudentApp.Models.Student&gt;</span>
+
+<span class="c">@* Ab IntelliSense kaam karega, type errors compile time pe pata chalenge *@</span>
+<span class="at">@foreach (var s in Model)</span>
+<span class="n">{</span>
+    <span class="n">&lt;p&gt;</span><span class="at">@s.Name</span><span class="n"> — </span><span class="at">@s.Email</span><span class="n">&lt;/p&gt;</span>
+<span class="n">}</span>
+
+<span class="c">@* Single object ke liye: *@</span>
+<span class="at">@model StudentApp.Models.Student</span>
+<span class="n">&lt;h1&gt;</span><span class="at">@Model.Name</span><span class="n">&lt;/h1&gt;</span></code></pre>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 5 — MODELS
+══════════════════════════════════ -->
+<div id="s5" class="section">
+  <h2>📦 <span class="hl">Models</span> & ViewModels</h2>
+  <p class="section-sub">Model kya hota hai, Data Annotations se validation, aur ViewModel ka important concept</p>
+
+  <h3>Model kya hota hai?</h3>
+  <p>Model ek C# class hai jo data ka structure define karta hai — exactly database table ki tarah. Properties = columns.</p>
+
+  <div class="code-wrap">
+    <div class="code-label">Models/Student.cs — Complete with Annotations</div>
+    <pre><code><span class="k">using</span> <span class="n">System.ComponentModel.DataAnnotations;</span>
+<span class="k">using</span> <span class="n">System.ComponentModel.DataAnnotations.Schema;</span>
+
+<span class="k">public class</span> <span class="t">Student</span>
+<span class="n">{</span>
+    <span class="k">public int</span> <span class="n">Id { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }  </span><span class="c">// Primary Key — EF Core automatically detect karta hai</span>
+
+    <span class="at">[Required(ErrorMessage = "Naam zaroori hai")]</span>
+    <span class="at">[StringLength(100, MinimumLength = 2, ErrorMessage = "2-100 characters")]</span>
+    <span class="at">[Display(Name = "Student Ka Naam")]</span>
+    <span class="k">public string</span> <span class="n">Name { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+    <span class="at">[Required]</span>
+    <span class="at">[EmailAddress(ErrorMessage = "Valid email format chahiye")]</span>
+    <span class="k">public string</span> <span class="n">Email { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+    <span class="at">[Range(16, 35, ErrorMessage = "Umar 16 se 35 ke beech honi chahiye")]</span>
+    <span class="k">public int</span> <span class="n">Age { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+    <span class="at">[Phone]</span>
+    <span class="at">[Display(Name = "Mobile No.")]</span>
+    <span class="k">public string</span><span class="n">? Phone { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }  </span><span class="c">// ? = optional (nullable)</span>
+
+    <span class="at">[DataType(DataType.Date)]</span>
+    <span class="at">[Display(Name = "Enrollment Date")]</span>
+    <span class="k">public DateTime</span> <span class="n">EnrollmentDate { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+    <span class="at">[Column(TypeName = "decimal(18,2)")]</span>
+    <span class="k">public decimal</span> <span class="n">Fees { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+    <span class="c">// Navigation Property — related data ke liye</span>
+    <span class="k">public int</span> <span class="n">CourseId { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="k">public</span> <span class="t">Course</span><span class="n">? Course { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }  </span><span class="c">// Foreign Key relationship</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <h3>Data Annotations — Complete List</h3>
+  <table class="gtable">
+    <tr><th>Annotation</th><th>Kaam</th><th>Example</th></tr>
+    <tr><td><code>[Required]</code></td><td>Field mandatory hai</td><td><code>[Required(ErrorMessage = "Name must")]</code></td></tr>
+    <tr><td><code>[StringLength]</code></td><td>String length limit</td><td><code>[StringLength(50, MinimumLength = 2)]</code></td></tr>
+    <tr><td><code>[Range]</code></td><td>Number range</td><td><code>[Range(1, 100)]</code></td></tr>
+    <tr><td><code>[EmailAddress]</code></td><td>Email format check</td><td><code>[EmailAddress]</code></td></tr>
+    <tr><td><code>[Phone]</code></td><td>Phone format</td><td><code>[Phone]</code></td></tr>
+    <tr><td><code>[Url]</code></td><td>URL format</td><td><code>[Url]</code></td></tr>
+    <tr><td><code>[RegularExpression]</code></td><td>Custom regex pattern</td><td><code>[RegularExpression(@"^\d{6}$")]</code></td></tr>
+    <tr><td><code>[Compare]</code></td><td>Do fields match karein</td><td><code>[Compare("Password")]</code></td></tr>
+    <tr><td><code>[Key]</code></td><td>Primary key mark karo</td><td><code>[Key]</code></td></tr>
+    <tr><td><code>[NotMapped]</code></td><td>DB column nahi banana</td><td><code>[NotMapped]</code></td></tr>
+    <tr><td><code>[Display]</code></td><td>UI display name</td><td><code>[Display(Name = "Full Name")]</code></td></tr>
+  </table>
+
+  <h3>ViewModel — Kyun Zaroori Hai?</h3>
+  <p>ViewModel ek alag class hai jo View ki specific need ke liye banai jaati hai — direct Model View ko mat do!</p>
+
+  <div class="card-row">
+    <div class="card" style="border-color:rgba(248,113,113,.3)">
+      <h4 style="color:var(--coral)">❌ Galat Approach</h4>
+      <p style="font-size:13px">Direct Model View ko dena — security problem! User extra fields submit kar sakta hai (PasswordHash, IsAdmin).</p>
+    </div>
+    <div class="card" style="border-color:rgba(52,211,153,.3)">
+      <h4 style="color:var(--green)">✅ Sahi Approach</h4>
+      <p style="font-size:13px">ViewModel banao — sirf wo fields jo View ko chahiye. Over-posting attacks se bachao.</p>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">ViewModels/StudentCreateViewModel.cs</div>
+    <pre><code><span class="c">// Student Model me bahut saare fields hain — password hash, created date, etc.</span>
+<span class="c">// ViewModel me sirf wo fields jo user ko form me dikhne chahiye</span>
+<span class="k">public class</span> <span class="t">StudentCreateViewModel</span>
+<span class="n">{</span>
+    <span class="at">[Required]</span>
+    <span class="at">[StringLength(100)]</span>
+    <span class="k">public string</span> <span class="n">Name { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+    <span class="at">[Required, EmailAddress]</span>
+    <span class="k">public string</span> <span class="n">Email { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+    <span class="at">[Range(16, 35)]</span>
+    <span class="k">public int</span> <span class="n">Age { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+    <span class="c">// Dropdown ke liye courses list</span>
+    <span class="k">public</span> <span class="t">List</span><span class="n">&lt;</span><span class="t">SelectListItem</span><span class="n">&gt;? CourseOptions { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="k">public int</span> <span class="n">SelectedCourseId { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+<span class="n">}</span>
+
+<span class="c">// Controller me use karo:</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Create</span><span class="n">(</span><span class="t">StudentCreateViewModel</span> <span class="n">vm)</span>
+<span class="n">{</span>
+    <span class="k">if</span> <span class="n">(ModelState.IsValid)</span>
+    <span class="n">{</span>
+        <span class="c">// ViewModel se Student model banao (mapping)</span>
+        <span class="k">var</span> <span class="n">student = </span><span class="k">new</span> <span class="t">Student</span>
+        <span class="n">{</span>
+            <span class="n">Name = vm.Name,</span>
+            <span class="n">Email = vm.Email,</span>
+            <span class="n">Age = vm.Age,</span>
+            <span class="n">CourseId = vm.SelectedCourseId</span>
+        <span class="n">};</span>
+        <span class="n">_context.Students.</span><span class="m">Add</span><span class="n">(student);</span>
+        <span class="n">_context.</span><span class="m">SaveChanges</span><span class="n">();</span>
+    <span class="n">}</span>
+<span class="n">}</span></code></pre>
+  </div>
+</div>
+
+<!-- SECTION 6 — CRUD OPERATIONS -->
+<div id="s6" class="section">
+  <h2>🔄 <span class="hl">CRUD</span> Operations</h2>
+  <p class="section-sub">Index, Create, Edit, Delete, Details — har ek ka complete flow + code</p>
+
+  <h3>1. Index — List Dikhao</h3>
+  <div class="code-wrap">
+    <div class="code-label">Controller: Index Action</div>
+    <pre><code><span class="c">// GET: /Students</span>
+<span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Index</span><span class="n">(</span><span class="k">string</span><span class="n">? search)</span>
+<span class="n">{</span>
+    <span class="k">var</span> <span class="n">query = _context.Students.</span><span class="m">AsQueryable</span><span class="n">();</span>
+
+    <span class="c">// Search filter (optional)</span>
+    <span class="k">if</span> <span class="n">(!</span><span class="k">string</span><span class="n">.IsNullOrEmpty(search))</span>
+        <span class="n">query = query.</span><span class="m">Where</span><span class="n">(s =&gt; s.Name.</span><span class="m">Contains</span><span class="n">(search));</span>
+
+    <span class="k">var</span> <span class="n">students = </span><span class="k">await</span> <span class="n">query.</span><span class="m">OrderBy</span><span class="n">(s =&gt; s.Name).</span><span class="m">ToListAsync</span><span class="n">();</span>
+    <span class="k">return</span> <span class="m">View</span><span class="n">(students);</span>
+<span class="n">}</span></code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Views/Students/Index.cshtml</div>
+    <pre><code><span class="at">@model IEnumerable&lt;Student&gt;</span>
+<span class="at">@{ ViewData["Title"] = "Students"; }</span>
+
+<span class="n">&lt;div class=</span><span class="s">"d-flex justify-content-between align-items-center mb-3"</span><span class="n">&gt;</span>
+    <span class="n">&lt;h2&gt;All Students&lt;/h2&gt;</span>
+    <span class="n">&lt;a asp-action=</span><span class="s">"Create"</span><span class="n"> class=</span><span class="s">"btn btn-primary"</span><span class="n">&gt;+ Add Student&lt;/a&gt;</span>
+<span class="n">&lt;/div&gt;</span>
+
+<span class="c">@* Success message (TempData se) *@</span>
+<span class="at">@if (TempData["Success"] != null)</span>
+<span class="n">{</span>
+    <span class="n">&lt;div class=</span><span class="s">"alert alert-success"</span><span class="n">&gt;</span><span class="at">@TempData["Success"]</span><span class="n">&lt;/div&gt;</span>
+<span class="n">}</span>
+
+<span class="n">&lt;table class=</span><span class="s">"table table-striped"</span><span class="n">&gt;</span>
+    <span class="n">&lt;thead&gt;&lt;tr&gt;</span>
+        <span class="n">&lt;th&gt;</span><span class="at">@Html.DisplayNameFor(m => m.Name)</span><span class="n">&lt;/th&gt;</span>
+        <span class="n">&lt;th&gt;</span><span class="at">@Html.DisplayNameFor(m => m.Email)</span><span class="n">&lt;/th&gt;</span>
+        <span class="n">&lt;th&gt;</span><span class="at">@Html.DisplayNameFor(m => m.Age)</span><span class="n">&lt;/th&gt;</span>
+        <span class="n">&lt;th&gt;Actions&lt;/th&gt;</span>
+    <span class="n">&lt;/tr&gt;&lt;/thead&gt;</span>
+    <span class="n">&lt;tbody&gt;</span>
+    <span class="at">@foreach (var s in Model)</span>
+    <span class="n">{</span>
+        <span class="n">&lt;tr&gt;</span>
+            <span class="n">&lt;td&gt;</span><span class="at">@s.Name</span><span class="n">&lt;/td&gt;</span>
+            <span class="n">&lt;td&gt;</span><span class="at">@s.Email</span><span class="n">&lt;/td&gt;</span>
+            <span class="n">&lt;td&gt;</span><span class="at">@s.Age</span><span class="n">&lt;/td&gt;</span>
+            <span class="n">&lt;td&gt;</span>
+                <span class="n">&lt;a asp-action=</span><span class="s">"Details"</span><span class="n"> asp-route-id=</span><span class="s">"@s.Id"</span><span class="n">&gt;Details&lt;/a&gt; |</span>
+                <span class="n">&lt;a asp-action=</span><span class="s">"Edit"</span><span class="n">    asp-route-id=</span><span class="s">"@s.Id"</span><span class="n">&gt;Edit&lt;/a&gt;    |</span>
+                <span class="n">&lt;a asp-action=</span><span class="s">"Delete"</span><span class="n">  asp-route-id=</span><span class="s">"@s.Id"</span><span class="n">&gt;Delete&lt;/a&gt;</span>
+            <span class="n">&lt;/td&gt;</span>
+        <span class="n">&lt;/tr&gt;</span>
+    <span class="n">}</span>
+    <span class="n">&lt;/tbody&gt;</span>
+<span class="n">&lt;/table&gt;</span></code></pre>
+  </div>
+
+  <h3>2. Create — GET + POST</h3>
+  <div class="code-wrap">
+    <div class="code-label">Controller: Create GET + POST</div>
+    <pre><code><span class="c">// GET: /Students/Create — sirf form dikhao</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Create</span><span class="n">() =&gt; </span><span class="m">View</span><span class="n">();</span>
+
+<span class="c">// POST: /Students/Create — form submit hua</span>
+<span class="at">[HttpPost, ValidateAntiForgeryToken]</span>
+<span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Create</span><span class="n">(</span><span class="t">Student</span> <span class="n">student)</span>
+<span class="n">{</span>
+    <span class="k">if</span> <span class="n">(ModelState.IsValid)</span>
+    <span class="n">{</span>
+        <span class="n">student.EnrollmentDate = DateTime.Now;</span>
+        <span class="k">await</span> <span class="n">_context.Students.</span><span class="m">AddAsync</span><span class="n">(student);</span>
+        <span class="k">await</span> <span class="n">_context.</span><span class="m">SaveChangesAsync</span><span class="n">();</span>
+        <span class="n">TempData[</span><span class="s">"Success"</span><span class="n">] = </span><span class="s">"Student successfully add ho gaya!"</span><span class="n">;</span>
+        <span class="k">return</span> <span class="m">RedirectToAction</span><span class="n">(nameof(Index));</span>
+    <span class="n">}</span>
+    <span class="k">return</span> <span class="m">View</span><span class="n">(student);  </span><span class="c">// Validation errors ke saath form dikhao</span>
+<span class="n">}</span></code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Views/Students/Create.cshtml</div>
+    <pre><code><span class="at">@model Student</span>
+<span class="n">&lt;h2&gt;New Student&lt;/h2&gt;</span>
+<span class="n">&lt;form asp-action=</span><span class="s">"Create"</span><span class="n">&gt;</span>
+    <span class="at">@Html.AntiForgeryToken()</span>
+    <span class="n">&lt;div class=</span><span class="s">"form-group"</span><span class="n">&gt;</span>
+        <span class="n">&lt;label asp-for=</span><span class="s">"Name"</span><span class="n">&gt;&lt;/label&gt;</span>
+        <span class="n">&lt;input asp-for=</span><span class="s">"Name"</span><span class="n"> class=</span><span class="s">"form-control"</span><span class="n"> /&gt;</span>
+        <span class="n">&lt;span asp-validation-for=</span><span class="s">"Name"</span><span class="n"> class=</span><span class="s">"text-danger"</span><span class="n">&gt;&lt;/span&gt;</span>
+    <span class="n">&lt;/div&gt;</span>
+    <span class="n">&lt;div class=</span><span class="s">"form-group"</span><span class="n">&gt;</span>
+        <span class="n">&lt;label asp-for=</span><span class="s">"Email"</span><span class="n">&gt;&lt;/label&gt;</span>
+        <span class="n">&lt;input asp-for=</span><span class="s">"Email"</span><span class="n"> class=</span><span class="s">"form-control"</span><span class="n"> /&gt;</span>
+        <span class="n">&lt;span asp-validation-for=</span><span class="s">"Email"</span><span class="n"> class=</span><span class="s">"text-danger"</span><span class="n">&gt;&lt;/span&gt;</span>
+    <span class="n">&lt;/div&gt;</span>
+    <span class="n">&lt;div class=</span><span class="s">"form-group"</span><span class="n">&gt;</span>
+        <span class="n">&lt;label asp-for=</span><span class="s">"Age"</span><span class="n">&gt;&lt;/label&gt;</span>
+        <span class="n">&lt;input asp-for=</span><span class="s">"Age"</span><span class="n"> class=</span><span class="s">"form-control"</span><span class="n"> /&gt;</span>
+        <span class="n">&lt;span asp-validation-for=</span><span class="s">"Age"</span><span class="n"> class=</span><span class="s">"text-danger"</span><span class="n">&gt;&lt;/span&gt;</span>
+    <span class="n">&lt;/div&gt;</span>
+    <span class="n">&lt;button type=</span><span class="s">"submit"</span><span class="n"> class=</span><span class="s">"btn btn-success"</span><span class="n">&gt;Save&lt;/button&gt;</span>
+    <span class="n">&lt;a asp-action=</span><span class="s">"Index"</span><span class="n">&gt;Cancel&lt;/a&gt;</span>
+<span class="n">&lt;/form&gt;</span>
+
+<span class="at">@section Scripts {</span>
+    <span class="c">@* Client-side validation ke liye *@</span>
+    <span class="n">&lt;partial name=</span><span class="s">"_ValidationScripts"</span><span class="n"> /&gt;</span>
+<span class="at">}</span></code></pre>
+  </div>
+
+  <h3>3. Edit — Prefilled Form</h3>
+  <div class="code-wrap">
+    <div class="code-label">Controller: Edit GET + POST</div>
+    <pre><code><span class="c">// GET: /Students/Edit/5 — existing data ke saath form</span>
+<span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Edit</span><span class="n">(</span><span class="k">int</span><span class="n">? id)</span>
+<span class="n">{</span>
+    <span class="k">if</span> <span class="n">(id == </span><span class="k">null</span><span class="n">) </span><span class="k">return</span> <span class="m">NotFound</span><span class="n">();</span>
+    <span class="k">var</span> <span class="n">student = </span><span class="k">await</span> <span class="n">_context.Students.</span><span class="m">FindAsync</span><span class="n">(id);</span>
+    <span class="k">return</span> <span class="n">student == </span><span class="k">null</span> <span class="n">? </span><span class="m">NotFound</span><span class="n">() : </span><span class="m">View</span><span class="n">(student);</span>
+<span class="n">}</span>
+
+<span class="c">// POST: /Students/Edit/5</span>
+<span class="at">[HttpPost, ValidateAntiForgeryToken]</span>
+<span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Edit</span><span class="n">(</span><span class="k">int</span> <span class="n">id, </span><span class="t">Student</span> <span class="n">student)</span>
+<span class="n">{</span>
+    <span class="k">if</span> <span class="n">(id != student.Id) </span><span class="k">return</span> <span class="m">BadRequest</span><span class="n">();</span>
+    <span class="k">if</span> <span class="n">(!ModelState.IsValid) </span><span class="k">return</span> <span class="m">View</span><span class="n">(student);</span>
+    <span class="k">try</span>
+    <span class="n">{</span>
+        <span class="n">_context.</span><span class="m">Update</span><span class="n">(student);</span>
+        <span class="k">await</span> <span class="n">_context.</span><span class="m">SaveChangesAsync</span><span class="n">();</span>
+        <span class="n">TempData[</span><span class="s">"Success"</span><span class="n">] = </span><span class="s">"Updated!"</span><span class="n">;</span>
+        <span class="k">return</span> <span class="m">RedirectToAction</span><span class="n">(nameof(Index));</span>
+    <span class="n">}</span>
+    <span class="k">catch</span> <span class="n">(</span><span class="t">DbUpdateConcurrencyException</span><span class="n">)</span>
+    <span class="n">{</span>
+        <span class="k">if</span> <span class="n">(!_context.Students.</span><span class="m">Any</span><span class="n">(e =&gt; e.Id == id)) </span><span class="k">return</span> <span class="m">NotFound</span><span class="n">();</span>
+        <span class="k">throw</span><span class="n">;</span>
+    <span class="n">}</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <h3>4. Delete — Confirm karo pehle</h3>
+  <div class="code-wrap">
+    <div class="code-label">Controller: Delete GET + POST</div>
+    <pre><code><span class="c">// GET: Confirm page dikhao — abhi delete nahi kiya</span>
+<span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Delete</span><span class="n">(</span><span class="k">int</span><span class="n">? id)</span>
+<span class="n">{</span>
+    <span class="k">var</span> <span class="n">s = </span><span class="k">await</span> <span class="n">_context.Students.</span><span class="m">FindAsync</span><span class="n">(id);</span>
+    <span class="k">return</span> <span class="n">s == </span><span class="k">null</span> <span class="n">? </span><span class="m">NotFound</span><span class="n">() : </span><span class="m">View</span><span class="n">(s);</span>
+<span class="n">}</span>
+
+<span class="c">// POST: Actual delete — user ne confirm kiya</span>
+<span class="at">[HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]</span>
+<span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">DeleteConfirmed</span><span class="n">(</span><span class="k">int</span> <span class="n">id)</span>
+<span class="n">{</span>
+    <span class="k">var</span> <span class="n">student = </span><span class="k">await</span> <span class="n">_context.Students.</span><span class="m">FindAsync</span><span class="n">(id);</span>
+    <span class="k">if</span> <span class="n">(student != </span><span class="k">null</span><span class="n">)</span>
+    <span class="n">{</span>
+        <span class="n">_context.Students.</span><span class="m">Remove</span><span class="n">(student);</span>
+        <span class="k">await</span> <span class="n">_context.</span><span class="m">SaveChangesAsync</span><span class="n">();</span>
+        <span class="n">TempData[</span><span class="s">"Success"</span><span class="n">] = </span><span class="s">"Student deleted!"</span><span class="n">;</span>
+    <span class="n">}</span>
+    <span class="k">return</span> <span class="m">RedirectToAction</span><span class="n">(nameof(Index));</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <div class="tip tip-amber">⚠️ <strong>PRG Pattern (Post-Redirect-Get):</strong> POST ke baad hamesha <code>RedirectToAction()</code> use karo — <code>return View()</code> mat karo. Warna page refresh pe form dobara submit ho sakta hai — duplicate data insert!</div>
+
+  <h3>5. Details — Single Record</h3>
+  <div class="code-wrap">
+    <div class="code-label">Controller: Details + View</div>
+    <pre><code><span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Details</span><span class="n">(</span><span class="k">int</span><span class="n">? id)</span>
+<span class="n">{</span>
+    <span class="k">var</span> <span class="n">student = </span><span class="k">await</span> <span class="n">_context.Students</span>
+        <span class="n">.</span><span class="m">Include</span><span class="n">(s =&gt; s.Course)  </span><span class="c">// Related Course bhi load karo</span>
+        <span class="n">.</span><span class="m">FirstOrDefaultAsync</span><span class="n">(s =&gt; s.Id == id);</span>
+    <span class="k">return</span> <span class="n">student == </span><span class="k">null</span> <span class="n">? </span><span class="m">NotFound</span><span class="n">() : </span><span class="m">View</span><span class="n">(student);</span>
+<span class="n">}</span></code></pre>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 7 — FORMS & BINDING
+══════════════════════════════════ -->
+<div id="s7" class="section">
+  <h2>📋 Forms & <span class="hl">Model Binding</span></h2>
+  <p class="section-sub">Form submission ka flow, Model Binding kya hai, Client-side + Server-side validation</p>
+
+  <h3>Model Binding kya hota hai?</h3>
+  <p>Model Binding wo process hai jisme ASP.NET automatically HTML form fields ko C# object me convert karta hai. Ye ek <strong>magic feature</strong> hai — tumhe manually <code>Request.Form["Name"]</code> nahi likhna padta.</p>
+
+  <div class="flow" style="margin:16px 0">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase">Model Binding Flow</div>
+    <div class="flow-row">
+      <div class="fbox user">Form: name="Name"<br>value="Rahul"</div>
+      <div class="farr">→</div>
+      <div class="fbox mw">Model Binder</div>
+      <div class="farr">→</div>
+      <div class="fbox ctrl">student.Name = "Rahul"</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">HTML field name = C# property name → automatic mapping!</div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Binding Sources — kitni jagah se data aa sakta hai</div>
+    <pre><code><span class="c">// 1. Form fields (POST body) — [FromForm]</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Create</span><span class="n">(</span><span class="t">Student</span> <span class="n">student) {...}</span>
+
+<span class="c">// 2. URL route — [FromRoute]</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Details</span><span class="n">(</span><span class="k">int</span> <span class="n">id) {...}  </span><span class="c">// /Students/Details/5</span>
+
+<span class="c">// 3. Query string — [FromQuery]</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Search</span><span class="n">(</span><span class="k">string</span> <span class="n">name) {...}  </span><span class="c">// ?name=Rahul</span>
+
+<span class="c">// 4. JSON body — [FromBody] (API ke liye)</span>
+<span class="at">[HttpPost]</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Create</span><span class="n">([</span><span class="at">FromBody</span><span class="n">] </span><span class="t">Student</span> <span class="n">student) {...}</span>
+
+<span class="c">// 5. Header — [FromHeader]</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Test</span><span class="n">([</span><span class="at">FromHeader(Name = "X-API-Key")</span><span class="n">] </span><span class="k">string</span> <span class="n">apiKey) {...}</span>
+
+<span class="c">// [Bind] — sirf specific properties bind karo (security!)</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Create</span><span class="n">([</span><span class="at">Bind("Name,Email,Age")</span><span class="n">] </span><span class="t">Student</span> <span class="n">student) {...}</span></code></pre>
+  </div>
+
+  <h3>Validation — Client + Server Side</h3>
+  <div class="card-row">
+    <div class="card">
+      <h4 style="color:var(--blue)">Client-Side Validation</h4>
+      <p style="font-size:13px">jQuery Validation + Unobtrusive Validation library automatically Data Annotations se client-side rules generate karta hai. Page submit kiye bina hi error dikhta hai.</p>
+      <div class="code-wrap" style="margin:8px 0 0">
+        <pre style="margin:0;font-size:12px"><code><span class="c">@* _ValidationScripts.cshtml include karo *@</span>
+<span class="at">@section Scripts {</span>
+    <span class="n">&lt;partial name=</span><span class="s">"_ValidationScripts"</span> <span class="n">/&gt;</span>
+<span class="at">}</span></code></pre>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--coral)">Server-Side Validation</h4>
+      <p style="font-size:13px">Controller me <code>ModelState.IsValid</code> check karo. Hamesha server-side validate karo — client-side bypass ho sakta hai!</p>
+      <div class="code-wrap" style="margin:8px 0 0">
+        <pre style="margin:0;font-size:12px"><code><span class="k">if</span> <span class="n">(ModelState.IsValid)</span>
+<span class="n">{</span>
+    <span class="c">// Save karo</span>
+<span class="n">}</span>
+<span class="k">else</span>
+<span class="n">{</span>
+    <span class="c">// Errors ke saath form dobara</span>
+    <span class="k">return</span> <span class="m">View</span><span class="n">(student);</span>
+<span class="n">}</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h3>Custom Validation</h3>
+  <div class="code-wrap">
+    <div class="code-label">Custom Validation Attribute</div>
+    <pre><code><span class="c">// Custom validation attribute banao</span>
+<span class="k">public class</span> <span class="t">FutureDateAttribute</span> <span class="n">: </span><span class="t">ValidationAttribute</span>
+<span class="n">{</span>
+    <span class="k">protected override</span> <span class="t">ValidationResult</span><span class="n">? </span><span class="m">IsValid</span><span class="n">(</span><span class="k">object</span><span class="n">? value, </span><span class="t">ValidationContext</span> <span class="n">context)</span>
+    <span class="n">{</span>
+        <span class="k">if</span> <span class="n">(value </span><span class="k">is</span> <span class="t">DateTime</span> <span class="n">date && date <= DateTime.Today)</span>
+            <span class="k">return new</span> <span class="t">ValidationResult</span><span class="n">(</span><span class="s">"Date future mein honi chahiye!"</span><span class="n">);</span>
+        <span class="k">return</span> <span class="t">ValidationResult</span><span class="n">.Success;</span>
+    <span class="n">}</span>
+<span class="n">}</span>
+
+<span class="c">// Model me use karo</span>
+<span class="at">[FutureDate]</span>
+<span class="k">public DateTime</span> <span class="n">ExamDate { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+<span class="c">// Controller me manual error bhi add kar sakte ho</span>
+<span class="n">ModelState.</span><span class="m">AddModelError</span><span class="n">(</span><span class="s">"Email"</span><span class="n">, </span><span class="s">"Ye email already registered hai"</span><span class="n">);</span></code></pre>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 8 — DATABASE / EF CORE
+══════════════════════════════════ -->
+<div id="s8" class="section">
+  <h2>🗄️ Database / <span class="hl">EF Core</span></h2>
+  <p class="section-sub">Entity Framework Core kya hai, DbContext, Migrations, aur complete database setup flow</p>
+
+  <h3>Entity Framework Core kya hai?</h3>
+  <p>EF Core ek <strong>ORM (Object-Relational Mapper)</strong> hai. Iska matlab: tum C# classes se kaam karo, SQL automatically generate hoga. <code>Students.ToList()</code> likhne pe EF Core internally <code>SELECT * FROM Students</code> execute karta hai.</p>
+
+  <div class="card-row">
+    <div class="card">
+      <h4>Bina EF Core</h4>
+      <div class="code-wrap" style="margin:8px 0 0">
+        <pre style="margin:0;font-size:12px"><code><span class="c">// Manual SQL — tedious</span>
+<span class="k">var</span> <span class="n">cmd = conn.</span><span class="m">CreateCommand</span><span class="n">();</span>
+<span class="n">cmd.CommandText = </span><span class="s">"SELECT * FROM Students"</span><span class="n">;</span>
+<span class="k">var</span> <span class="n">reader = cmd.</span><span class="m">ExecuteReader</span><span class="n">();</span>
+<span class="c">// ...manually mapping</span></code></pre>
+      </div>
+    </div>
+    <div class="card">
+      <h4>EF Core ke saath</h4>
+      <div class="code-wrap" style="margin:8px 0 0">
+        <pre style="margin:0;font-size:12px"><code><span class="c">// Simple C# — EF handles SQL</span>
+<span class="k">var</span> <span class="n">students = </span><span class="k">await</span> <span class="n">_context</span>
+    <span class="n">.Students</span>
+    <span class="n">.</span><span class="m">ToListAsync</span><span class="n">();</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h3>DbContext Setup</h3>
+  <div class="code-wrap">
+    <div class="code-label">Data/AppDbContext.cs</div>
+    <pre><code><span class="k">using</span> <span class="n">Microsoft.EntityFrameworkCore;</span>
+
+<span class="k">public class</span> <span class="t">AppDbContext</span> <span class="n">: </span><span class="t">DbContext</span>
+<span class="n">{</span>
+    <span class="k">public</span> <span class="t">AppDbContext</span><span class="n">(</span><span class="t">DbContextOptions</span><span class="n">&lt;</span><span class="t">AppDbContext</span><span class="n">&gt; options) : </span><span class="k">base</span><span class="n">(options) {}</span>
+
+    <span class="c">// Har DbSet = ek database table</span>
+    <span class="k">public</span> <span class="t">DbSet</span><span class="n">&lt;</span><span class="t">Student</span><span class="n">&gt; Students { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="k">public</span> <span class="t">DbSet</span><span class="n">&lt;</span><span class="t">Course</span><span class="n">&gt; Courses { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+
+    <span class="c">// Fluent API — Data Annotations se zyada power</span>
+    <span class="k">protected override void</span> <span class="m">OnModelCreating</span><span class="n">(</span><span class="t">ModelBuilder</span> <span class="n">modelBuilder)</span>
+    <span class="n">{</span>
+        <span class="n">modelBuilder.</span><span class="m">Entity</span><span class="n">&lt;</span><span class="t">Student</span><span class="n">&gt;()</span>
+            <span class="n">.</span><span class="m">HasIndex</span><span class="n">(s =&gt; s.Email)</span>
+            <span class="n">.</span><span class="m">IsUnique</span><span class="n">();  </span><span class="c">// Email unique hona chahiye</span>
+
+        <span class="n">modelBuilder.</span><span class="m">Entity</span><span class="n">&lt;</span><span class="t">Student</span><span class="n">&gt;()</span>
+            <span class="n">.</span><span class="m">HasOne</span><span class="n">(s =&gt; s.Course)</span>
+            <span class="n">.</span><span class="m">WithMany</span><span class="n">(c =&gt; c.Students)</span>
+            <span class="n">.</span><span class="m">HasForeignKey</span><span class="n">(s =&gt; s.CourseId);</span>
+    <span class="n">}</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <h3>Connection String — appsettings.json</h3>
+  <div class="code-wrap">
+    <div class="code-label">appsettings.json</div>
+    <pre><code><span class="n">{</span>
+  <span class="s">"ConnectionStrings"</span><span class="n">: {</span>
+    <span class="s">"DefaultConnection"</span><span class="n">: </span><span class="s">"Server=(localdb)\\mssqllocaldb;Database=StudentDb;Trusted_Connection=True;"</span>
+  <span class="n">},</span>
+  <span class="s">"Logging"</span><span class="n">: { ... }</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <h3>Migrations — Database Schema Manage karo</h3>
+  <div class="code-wrap">
+    <div class="code-label">Migration Commands</div>
+    <pre><code><span class="c"># 1. Pehli migration banao — C# models → migration file</span>
+<span class="n">dotnet ef migrations add InitialCreate</span>
+
+<span class="c"># 2. Migration database pe apply karo — actual tables bante hain</span>
+<span class="n">dotnet ef database update</span>
+
+<span class="c"># 3. Baad me model change kiya (new property add ki)</span>
+<span class="n">dotnet ef migrations add AddPhoneToStudent</span>
+<span class="n">dotnet ef database update</span>
+
+<span class="c"># 4. Last migration undo karo</span>
+<span class="n">dotnet ef migrations remove</span>
+
+<span class="c"># 5. Sab migrations list karo</span>
+<span class="n">dotnet ef migrations list</span></code></pre>
+  </div>
+
+  <h3>Common EF Core Queries</h3>
+  <div class="code-wrap">
+    <div class="code-label">LINQ queries — EF Core style</div>
+    <pre><code><span class="c">// READ ALL</span>
+<span class="k">var</span> <span class="n">all = </span><span class="k">await</span> <span class="n">_context.Students.</span><span class="m">ToListAsync</span><span class="n">();</span>
+
+<span class="c">// READ BY ID</span>
+<span class="k">var</span> <span class="n">s = </span><span class="k">await</span> <span class="n">_context.Students.</span><span class="m">FindAsync</span><span class="n">(id);</span>
+
+<span class="c">// FILTER</span>
+<span class="k">var</span> <span class="n">adults = </span><span class="k">await</span> <span class="n">_context.Students</span>
+    <span class="n">.</span><span class="m">Where</span><span class="n">(s =&gt; s.Age >= </span><span class="m">18</span><span class="n">)</span>
+    <span class="n">.</span><span class="m">OrderBy</span><span class="n">(s =&gt; s.Name)</span>
+    <span class="n">.</span><span class="m">ToListAsync</span><span class="n">();</span>
+
+<span class="c">// INCLUDE — related data bhi load karo (Eager Loading)</span>
+<span class="k">var</span> <span class="n">withCourse = </span><span class="k">await</span> <span class="n">_context.Students</span>
+    <span class="n">.</span><span class="m">Include</span><span class="n">(s =&gt; s.Course)</span>
+    <span class="n">.</span><span class="m">ToListAsync</span><span class="n">();</span>
+
+<span class="c">// FIRST OR DEFAULT</span>
+<span class="k">var</span> <span class="n">byEmail = </span><span class="k">await</span> <span class="n">_context.Students</span>
+    <span class="n">.</span><span class="m">FirstOrDefaultAsync</span><span class="n">(s =&gt; s.Email == email);</span>
+
+<span class="c">// COUNT / ANY</span>
+<span class="k">int</span> <span class="n">count = </span><span class="k">await</span> <span class="n">_context.Students.</span><span class="m">CountAsync</span><span class="n">();</span>
+<span class="k">bool</span> <span class="n">exists = </span><span class="k">await</span> <span class="n">_context.Students.</span><span class="m">AnyAsync</span><span class="n">(s =&gt; s.Email == email);</span>
+
+<span class="c">// PAGINATION</span>
+<span class="k">int</span> <span class="n">pageSize = </span><span class="m">10</span><span class="n">;</span>
+<span class="k">var</span> <span class="n">page2 = </span><span class="k">await</span> <span class="n">_context.Students</span>
+    <span class="n">.</span><span class="m">Skip</span><span class="n">((</span><span class="m">2</span><span class="n"> - </span><span class="m">1</span><span class="n">) * pageSize).</span><span class="m">Take</span><span class="n">(pageSize).</span><span class="m">ToListAsync</span><span class="n">();</span></code></pre>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 9 — ADVANCED
+══════════════════════════════════ -->
+<div id="s9" class="section">
+  <h2>🚀 <span class="hl">Advanced</span> Concepts</h2>
+  <p class="section-sub">Dependency Injection, Filters, Middleware, aur View Components</p>
+
+  <h3>Dependency Injection (DI)</h3>
+  <p>DI ek design pattern hai — objects apni dependencies khud nahi banate, bahar se milti hain. ASP.NET Core me yeh built-in hai.</p>
+
+  <div class="code-wrap">
+    <div class="code-label">DI — Register + Use</div>
+    <pre><code><span class="c">// 1. Service interface banao</span>
+<span class="k">public interface</span> <span class="t">IStudentService</span>
+<span class="n">{</span>
+    <span class="t">Task</span><span class="n">&lt;</span><span class="t">List</span><span class="n">&lt;</span><span class="t">Student</span><span class="n">&gt;&gt; </span><span class="m">GetAllAsync</span><span class="n">();</span>
+    <span class="t">Task</span><span class="n">&lt;</span><span class="t">Student</span><span class="n">?&gt; </span><span class="m">GetByIdAsync</span><span class="n">(</span><span class="k">int</span> <span class="n">id);</span>
+    <span class="t">Task</span> <span class="m">CreateAsync</span><span class="n">(</span><span class="t">Student</span> <span class="n">student);</span>
+<span class="n">}</span>
+
+<span class="c">// 2. Service implement karo</span>
+<span class="k">public class</span> <span class="t">StudentService</span> <span class="n">: </span><span class="t">IStudentService</span>
+<span class="n">{</span>
+    <span class="k">private readonly</span> <span class="t">AppDbContext</span> <span class="n">_context;</span>
+    <span class="k">public</span> <span class="t">StudentService</span><span class="n">(</span><span class="t">AppDbContext</span> <span class="n">context) =&gt; _context = context;</span>
+    <span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">List</span><span class="n">&lt;</span><span class="t">Student</span><span class="n">&gt;&gt; </span><span class="m">GetAllAsync</span><span class="n">() =&gt;</span>
+        <span class="k">await</span> <span class="n">_context.Students.</span><span class="m">ToListAsync</span><span class="n">();</span>
+    <span class="c">// ...baaki methods</span>
+<span class="n">}</span>
+
+<span class="c">// 3. Program.cs me register karo</span>
+<span class="n">builder.Services.</span><span class="m">AddScoped</span><span class="n">&lt;</span><span class="t">IStudentService</span><span class="n">, </span><span class="t">StudentService</span><span class="n">&gt;();</span>
+<span class="c">// AddScoped = har HTTP request ke liye ek naya instance</span>
+<span class="c">// AddSingleton = poori app me ek hi instance</span>
+<span class="c">// AddTransient = har inject pe naya instance</span>
+
+<span class="c">// 4. Controller me inject karo</span>
+<span class="k">public class</span> <span class="t">StudentsController</span> <span class="n">: </span><span class="t">Controller</span>
+<span class="n">{</span>
+    <span class="k">private readonly</span> <span class="t">IStudentService</span> <span class="n">_service;</span>
+    <span class="k">public</span> <span class="t">StudentsController</span><span class="n">(</span><span class="t">IStudentService</span> <span class="n">service) =&gt; _service = service;</span>
+    <span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Index</span><span class="n">() =&gt; </span><span class="m">View</span><span class="n">(</span><span class="k">await</span> <span class="n">_service.</span><span class="m">GetAllAsync</span><span class="n">());</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <h3>Filters — Cross-Cutting Concerns</h3>
+  <p>Filters Action methods se pehle ya baad me code run karte hain. Logging, Authorization, Exception handling — sab filters se hoti hai.</p>
+
+  <div class="code-wrap">
+    <div class="code-label">Custom Filters</div>
+    <pre><code><span class="c">// Authorization Filter — Login check karo</span>
+<span class="at">[Authorize]</span>  <span class="c">// Pura controller secure karo</span>
+<span class="k">public class</span> <span class="t">StudentsController</span> <span class="n">: </span><span class="t">Controller</span> { }
+
+<span class="at">[Authorize(Roles = "Admin")]</span>  <span class="c">// Sirf Admin ke liye</span>
+<span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Delete</span><span class="n">(</span><span class="k">int</span> <span class="n">id) { }</span>
+
+<span class="c">// Action Filter — logging, timing</span>
+<span class="k">public class</span> <span class="t">LogActionFilter</span> <span class="n">: </span><span class="t">IActionFilter</span>
+<span class="n">{</span>
+    <span class="k">public void</span> <span class="m">OnActionExecuting</span><span class="n">(</span><span class="t">ActionExecutingContext</span> <span class="n">context)</span>
+        <span class="n">=&gt; Console.</span><span class="m">WriteLine</span><span class="n">(</span><span class="s">$"Action shuru: {context.ActionDescriptor.DisplayName}"</span><span class="n">);</span>
+
+    <span class="k">public void</span> <span class="m">OnActionExecuted</span><span class="n">(</span><span class="t">ActionExecutedContext</span> <span class="n">context)</span>
+        <span class="n">=&gt; Console.</span><span class="m">WriteLine</span><span class="n">(</span><span class="s">"Action khatam"</span><span class="n">);</span>
+<span class="n">}</span>
+
+<span class="c">// Exception Filter — errors handle karo</span>
+<span class="k">public class</span> <span class="t">GlobalExceptionFilter</span> <span class="n">: </span><span class="t">IExceptionFilter</span>
+<span class="n">{</span>
+    <span class="k">public void</span> <span class="m">OnException</span><span class="n">(</span><span class="t">ExceptionContext</span> <span class="n">context)</span>
+    <span class="n">{</span>
+        <span class="c">// Error log karo, friendly page dikhao</span>
+        <span class="n">context.Result = </span><span class="k">new</span> <span class="t">ViewResult</span> <span class="n">{ ViewName = </span><span class="s">"Error"</span> <span class="n">};</span>
+        <span class="n">context.ExceptionHandled = </span><span class="k">true</span><span class="n">;</span>
+    <span class="n">}</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <h3>Middleware — Request Pipeline</h3>
+  <div class="code-wrap">
+    <div class="code-label">Custom Middleware</div>
+    <pre><code><span class="c">// Request processing time log karne wala middleware</span>
+<span class="k">public class</span> <span class="t">RequestTimingMiddleware</span>
+<span class="n">{</span>
+    <span class="k">private readonly</span> <span class="t">RequestDelegate</span> <span class="n">_next;</span>
+    <span class="k">public</span> <span class="t">RequestTimingMiddleware</span><span class="n">(</span><span class="t">RequestDelegate</span> <span class="n">next) =&gt; _next = next;</span>
+
+    <span class="k">public async</span> <span class="t">Task</span> <span class="m">InvokeAsync</span><span class="n">(</span><span class="t">HttpContext</span> <span class="n">context)</span>
+    <span class="n">{</span>
+        <span class="k">var</span> <span class="n">start = DateTime.UtcNow;</span>
+
+        <span class="k">await</span> <span class="n">_next(context);  </span><span class="c">// Agla middleware call karo</span>
+
+        <span class="k">var</span> <span class="n">elapsed = (DateTime.UtcNow - start).TotalMilliseconds;</span>
+        <span class="n">Console.</span><span class="m">WriteLine</span><span class="n">(</span><span class="s">$"{context.Request.Path} — {elapsed}ms"</span><span class="n">);</span>
+    <span class="n">}</span>
+<span class="n">}</span>
+
+<span class="c">// Program.cs me use karo</span>
+<span class="n">app.</span><span class="m">UseMiddleware</span><span class="n">&lt;</span><span class="t">RequestTimingMiddleware</span><span class="n">&gt;();</span></code></pre>
+  </div>
+
+  <h3>View Components</h3>
+  <p>View Components partial views se zyada powerful hote hain — inke apne logic hoti hai, DI support karte hain.</p>
+  <div class="code-wrap">
+    <div class="code-label">View Component Example — Notification Badge</div>
+    <pre><code><span class="c">// ViewComponents/NotificationViewComponent.cs</span>
+<span class="k">public class</span> <span class="t">NotificationViewComponent</span> <span class="n">: </span><span class="t">ViewComponent</span>
+<span class="n">{</span>
+    <span class="k">private readonly</span> <span class="t">INotificationService</span> <span class="n">_svc;</span>
+    <span class="k">public</span> <span class="t">NotificationViewComponent</span><span class="n">(</span><span class="t">INotificationService</span> <span class="n">svc) =&gt; _svc = svc;</span>
+
+    <span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IViewComponentResult</span><span class="n">&gt; </span><span class="m">InvokeAsync</span><span class="n">()</span>
+    <span class="n">{</span>
+        <span class="k">var</span> <span class="n">count = </span><span class="k">await</span> <span class="n">_svc.</span><span class="m">GetUnreadCountAsync</span><span class="n">();</span>
+        <span class="k">return</span> <span class="m">View</span><span class="n">(count);</span>
+    <span class="n">}</span>
+<span class="n">}</span>
+
+<span class="c">@* Layout me use karo: *@</span>
+<span class="at">@await Component.InvokeAsync("Notification")</span></code></pre>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 10 — AUTH
+══════════════════════════════════ -->
+<div id="s10" class="section">
+  <h2>🔐 Authentication & <span class="hl">Authorization</span></h2>
+  <p class="section-sub">Login/Register flow, Cookie Authentication, aur Role-based Authorization</p>
+
+  <h3>Authentication vs Authorization — Fark</h3>
+  <div class="card-row">
+    <div class="card">
+      <h4 style="color:var(--blue)">🔑 Authentication</h4>
+      <p style="font-size:13px"><strong>"Aap kaun hain?"</strong> — Identity verify karna. Login = authentication. Username/Password check karna.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--purple)">🛡️ Authorization</h4>
+      <p style="font-size:13px"><strong>"Aapko permission hai?"</strong> — Logged in user kya kar sakta hai. Admin vs Student roles.</p>
+    </div>
+  </div>
+
+  <h3>ASP.NET Core Identity Setup</h3>
+  <div class="code-wrap">
+    <div class="code-label">Program.cs — Identity + Cookie Auth</div>
+    <pre><code><span class="c">// Identity services add karo</span>
+<span class="n">builder.Services.</span><span class="m">AddIdentity</span><span class="n">&lt;</span><span class="t">ApplicationUser</span><span class="n">, </span><span class="t">IdentityRole</span><span class="n">&gt;(options =&gt;</span>
+<span class="n">{</span>
+    <span class="c">// Password rules</span>
+    <span class="n">options.Password.RequireDigit = </span><span class="k">true</span><span class="n">;</span>
+    <span class="n">options.Password.RequiredLength = </span><span class="m">8</span><span class="n">;</span>
+    <span class="n">options.Password.RequireUppercase = </span><span class="k">false</span><span class="n">;</span>
+
+    <span class="c">// Account lock rules</span>
+    <span class="n">options.Lockout.MaxFailedAccessAttempts = </span><span class="m">5</span><span class="n">;</span>
+    <span class="n">options.Lockout.DefaultLockoutTimeSpan = TimeSpan.</span><span class="m">FromMinutes</span><span class="n">(</span><span class="m">10</span><span class="n">);</span>
+<span class="n">})</span>
+<span class="n">.</span><span class="m">AddEntityFrameworkStores</span><span class="n">&lt;</span><span class="t">AppDbContext</span><span class="n">&gt;()  </span><span class="c">// EF Core se users store karo</span>
+<span class="n">.</span><span class="m">AddDefaultTokenProviders</span><span class="n">();</span>
+
+<span class="c">// Cookie settings</span>
+<span class="n">builder.Services.</span><span class="m">ConfigureApplicationCookie</span><span class="n">(options =&gt;</span>
+<span class="n">{</span>
+    <span class="n">options.LoginPath = </span><span class="s">"/Account/Login"</span><span class="n">;</span>
+    <span class="n">options.AccessDeniedPath = </span><span class="s">"/Account/AccessDenied"</span><span class="n">;</span>
+<span class="n">});</span></code></pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">AccountController — Login + Register</div>
+    <pre><code><span class="k">public class</span> <span class="t">AccountController</span> <span class="n">: </span><span class="t">Controller</span>
+<span class="n">{</span>
+    <span class="k">private readonly</span> <span class="t">UserManager</span><span class="n">&lt;</span><span class="t">ApplicationUser</span><span class="n">&gt; _userManager;</span>
+    <span class="k">private readonly</span> <span class="t">SignInManager</span><span class="n">&lt;</span><span class="t">ApplicationUser</span><span class="n">&gt; _signInManager;</span>
+
+    <span class="c">// REGISTER — POST</span>
+    <span class="at">[HttpPost]</span>
+    <span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Register</span><span class="n">(</span><span class="t">RegisterViewModel</span> <span class="n">model)</span>
+    <span class="n">{</span>
+        <span class="k">if</span> <span class="n">(ModelState.IsValid)</span>
+        <span class="n">{</span>
+            <span class="k">var</span> <span class="n">user = </span><span class="k">new</span> <span class="t">ApplicationUser</span> <span class="n">{ Email = model.Email, UserName = model.Email };</span>
+            <span class="k">var</span> <span class="n">result = </span><span class="k">await</span> <span class="n">_userManager.</span><span class="m">CreateAsync</span><span class="n">(user, model.Password);</span>
+            <span class="k">if</span> <span class="n">(result.Succeeded)</span>
+            <span class="n">{</span>
+                <span class="k">await</span> <span class="n">_signInManager.</span><span class="m">SignInAsync</span><span class="n">(user, isPersistent: </span><span class="k">false</span><span class="n">);</span>
+                <span class="k">return</span> <span class="m">RedirectToAction</span><span class="n">(</span><span class="s">"Index"</span><span class="n">, </span><span class="s">"Home"</span><span class="n">);</span>
+            <span class="n">}</span>
+            <span class="k">foreach</span> <span class="n">(</span><span class="k">var</span> <span class="n">error </span><span class="k">in</span> <span class="n">result.Errors)</span>
+                <span class="n">ModelState.</span><span class="m">AddModelError</span><span class="n">(</span><span class="s">""</span><span class="n">, error.Description);</span>
+        <span class="n">}</span>
+        <span class="k">return</span> <span class="m">View</span><span class="n">(model);</span>
+    <span class="n">}</span>
+
+    <span class="c">// LOGIN — POST</span>
+    <span class="at">[HttpPost]</span>
+    <span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Login</span><span class="n">(</span><span class="t">LoginViewModel</span> <span class="n">model)</span>
+    <span class="n">{</span>
+        <span class="k">if</span> <span class="n">(ModelState.IsValid)</span>
+        <span class="n">{</span>
+            <span class="k">var</span> <span class="n">result = </span><span class="k">await</span> <span class="n">_signInManager.</span><span class="m">PasswordSignInAsync</span><span class="n">(</span>
+                <span class="n">model.Email, model.Password, model.RememberMe, lockoutOnFailure: </span><span class="k">true</span><span class="n">);</span>
+            <span class="k">if</span> <span class="n">(result.Succeeded) </span><span class="k">return</span> <span class="m">RedirectToAction</span><span class="n">(</span><span class="s">"Index"</span><span class="n">, </span><span class="s">"Home"</span><span class="n">);</span>
+            <span class="k">if</span> <span class="n">(result.IsLockedOut) </span><span class="k">return</span> <span class="m">RedirectToAction</span><span class="n">(</span><span class="s">"Lockout"</span><span class="n">);</span>
+            <span class="n">ModelState.</span><span class="m">AddModelError</span><span class="n">(</span><span class="s">""</span><span class="n">, </span><span class="s">"Invalid login attempt"</span><span class="n">);</span>
+        <span class="n">}</span>
+        <span class="k">return</span> <span class="m">View</span><span class="n">(model);</span>
+    <span class="n">}</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <h3>Role-Based Authorization</h3>
+  <div class="code-wrap">
+    <div class="code-label">Roles setup aur use karna</div>
+    <pre><code><span class="c">// Role assign karo (seed data ya admin panel se)</span>
+<span class="k">await</span> <span class="n">_roleManager.</span><span class="m">CreateAsync</span><span class="n">(</span><span class="k">new</span> <span class="t">IdentityRole</span><span class="n">(</span><span class="s">"Admin"</span><span class="n">));</span>
+<span class="k">await</span> <span class="n">_userManager.</span><span class="m">AddToRoleAsync</span><span class="n">(user, </span><span class="s">"Admin"</span><span class="n">);</span>
+
+<span class="c">// Controller / Action me protect karo</span>
+<span class="at">[Authorize]</span>                          <span class="c">// Koi bhi logged-in user</span>
+<span class="at">[Authorize(Roles = "Admin")]</span>         <span class="c">// Sirf Admin</span>
+<span class="at">[Authorize(Roles = "Admin,Teacher")]</span> <span class="c">// Admin ya Teacher</span>
+<span class="at">[AllowAnonymous]</span>                     <span class="c">// Sab access kar sakte hain</span>
+
+<span class="c">@* View me role check *@</span>
+<span class="at">@if (User.IsInRole("Admin"))</span>
+<span class="n">{</span>
+    <span class="n">&lt;a asp-action=</span><span class="s">"Delete"</span><span class="n">&gt;Delete&lt;/a&gt;</span>
+<span class="n">}</span></code></pre>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 11 — BEST PRACTICES
+══════════════════════════════════ -->
+<div id="s11" class="section">
+  <h2>✅ <span class="hl">Best Practices</span></h2>
+  <p class="section-sub">Clean code tips, folder structure, aur common beginner mistakes</p>
+
+  <h3>Folder Structure — Professional Project</h3>
+  <div class="tree">
+<span class="tr">StudentApp/</span>
+├── <span class="tr">Controllers/</span>
+├── <span class="tr">Models/</span>             <span class="tc">← Domain entities (DB tables)</span>
+├── <span class="tr">ViewModels/</span>         <span class="tc">← View-specific models</span>
+├── <span class="tr">Services/</span>           <span class="tc">← Business logic yahan</span>
+│   ├── <span class="tf">IStudentService.cs</span>
+│   └── <span class="tf">StudentService.cs</span>
+├── <span class="tr">Repositories/</span>       <span class="tc">← Data access layer</span>
+│   ├── <span class="tf">IStudentRepository.cs</span>
+│   └── <span class="tf">StudentRepository.cs</span>
+├── <span class="tr">Data/</span>               <span class="tc">← DbContext + Migrations</span>
+├── <span class="tr">Helpers/</span>            <span class="tc">← Extension methods, utilities</span>
+├── <span class="tr">Filters/</span>            <span class="tc">← Custom filters</span>
+├── <span class="tr">Middleware/</span>         <span class="tc">← Custom middleware</span>
+└── <span class="tr">Views/</span>
+  </div>
+
+  <h3>Common Mistakes — Beginners Jo Karte Hain</h3>
+  <div class="vcards">
+    <div class="vcard" style="border-color:var(--coral)">
+      <div class="vcard-title" style="color:var(--coral)">❌ Controller me Direct DB Call</div>
+      <div class="vcard-desc">Controller me <code>_context.Students.ToList()</code> directly likhna. Better: Service layer use karo, Controller sirf orchestrate kare.</div>
+    </div>
+    <div class="vcard" style="border-color:var(--coral)">
+      <div class="vcard-title" style="color:var(--coral)">❌ View me Logic Likhna</div>
+      <div class="vcard-desc">View me complex calculations ya DB calls — View sirf display kare. Logic Controller ya Service me ho.</div>
+    </div>
+    <div class="vcard" style="border-color:var(--coral)">
+      <div class="vcard-title" style="color:var(--coral)">❌ POST ke baad Redirect nahi karna</div>
+      <div class="vcard-desc">Create POST ke baad <code>return View()</code> karna — page refresh pe duplicate data insert! Hamesha <code>RedirectToAction</code> use karo (PRG pattern).</div>
+    </div>
+    <div class="vcard" style="border-color:var(--coral)">
+      <div class="vcard-title" style="color:var(--coral)">❌ Validation sirf Client-Side pe Rely karna</div>
+      <div class="vcard-desc">Client-side validation bypass ho sakti hai. Hamesha server-side <code>ModelState.IsValid</code> check karo.</div>
+    </div>
+    <div class="vcard" style="border-color:var(--coral)">
+      <div class="vcard-title" style="color:var(--coral)">❌ Async/Await ignore karna</div>
+      <div class="vcard-desc"><code>ToList()</code> synchronously call karna — server block ho jaata hai. Hamesha <code>ToListAsync()</code> use karo scalable apps ke liye.</div>
+    </div>
+    <div class="vcard" style="border-color:var(--coral)">
+      <div class="vcard-title" style="color:var(--coral)">❌ Connection String hardcode karna</div>
+      <div class="vcard-desc">Code me directly <code>"Server=..."</code> likhna — security risk! Hamesha <code>appsettings.json</code> ya environment variables use karo.</div>
+    </div>
+    <div class="vcard" style="border-color:var(--green)">
+      <div class="vcard-title" style="color:var(--green)">✅ Do: [ValidateAntiForgeryToken] hamesha POST pe</div>
+      <div class="vcard-desc">Har POST action pe ye attribute lagao — CSRF attacks se bachata hai.</div>
+    </div>
+    <div class="vcard" style="border-color:var(--green)">
+      <div class="vcard-title" style="color:var(--green)">✅ Do: ViewModel use karo direct Model ki jagah</div>
+      <div class="vcard-desc">Over-posting attacks se bachta hai, View ka data sirf wo hota hai jo chahiye.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 12 — INTERVIEW PREP
+══════════════════════════════════ -->
+<div id="s12" class="section">
+  <h2>🎯 <span class="hl">Interview</span> Preparation</h2>
+  <p class="section-sub">Common interview questions aur best answers — confidently explain karo</p>
+
+  <h3>MVC Interview me Kaise Explain Karein</h3>
+  <div class="tip tip-blue">
+    📋 <strong>Formula:</strong> Pattern → 3 Components → Flow → Example → Benefit. Ye order follow karo aur 2-3 min me poori concept clear ho jaati hai.
+  </div>
+
+  <h3>Top Interview Questions & Answers</h3>
+
+  <div class="iq">
+    <div class="iq-q">Q1: MVC pattern kya hai? Kyu use karte hain?</div>
+    <div class="iq-a"><strong>Answer:</strong> MVC ek design pattern hai jo application ko 3 parts me todta hai — Model (data/business logic), View (UI), Controller (request handle karna). Use karte hain kyunki Separation of Concerns milti hai — UI change karna ho to sirf View touch karo, business logic me koi asar nahi padega. Testing easy hoti hai, code maintainable rehta hai, team me parallel development possible hota hai.</div>
+  </div>
+
+  <div class="iq">
+    <div class="iq-q">Q2: GET vs POST request me kya fark hai?</div>
+    <div class="iq-a"><strong>Answer:</strong> GET data retrieve karta hai — URL me data dikhta hai, bookmark ho sakta hai, browser cache karta hai. POST data submit karta hai — request body me data jaata hai, URL me nahi dikhta, sensitive data ke liye safe hai. MVC me GET action form dikhata hai (empty ya prefilled), POST action form ka data receive karke process karta hai aur save karta hai.</div>
+  </div>
+
+  <div class="iq">
+    <div class="iq-q">Q3: Model Binding kya hota hai?</div>
+    <div class="iq-a"><strong>Answer:</strong> Model Binding ASP.NET Core ka feature hai jo automatically HTTP request data (form fields, URL parameters, query string) ko C# method parameters ya objects me convert karta hai. Jab form submit hota hai aur action method me <code>Student student</code> parameter hota hai, ASP.NET automatically form ke <code>name="Name"</code> field ko <code>student.Name</code> me map kar deta hai — yahi model binding hai.</div>
+  </div>
+
+  <div class="iq">
+    <div class="iq-q">Q4: ViewBag aur ViewData me kya fark hai? TempData kab use karte hain?</div>
+    <div class="iq-a"><strong>Answer:</strong> ViewData ek dictionary hai — <code>ViewData["Key"] = value</code>, retrieve karte waqt cast karna padta hai. ViewBag ek dynamic wrapper hai ViewData ka hi — <code>ViewBag.Key = value</code>, no casting needed. Dono sirf current request me survive karte hain. TempData cookie ya session me store hota hai aur <strong>redirect ke baad bhi survive karta hai</strong> — success messages dikhane ke liye perfect hai POST → Redirect → GET scenario me.</div>
+  </div>
+
+  <div class="iq">
+    <div class="iq-q">Q5: Entity Framework Core kya hai? Migration kya hota hai?</div>
+    <div class="iq-a"><strong>Answer:</strong> EF Core ek ORM hai — Object-Relational Mapper. Ye C# classes ko database tables se map karta hai aur LINQ queries ko SQL me convert karta hai. Migration ek code-first approach hai database schema manage karne ka — jab tum Model me changes karte ho (new property add karo), migration banata hai jo database pe apply hoke schema update karta hai. <code>dotnet ef migrations add</code> + <code>dotnet ef database update</code>.</div>
+  </div>
+
+  <div class="iq">
+    <div class="iq-q">Q6: Dependency Injection kya hai aur kyun use karte hain?</div>
+    <div class="iq-a"><strong>Answer:</strong> DI ek pattern hai jisme class apni dependencies bahar se receive karti hai — khud instantiate nahi karti. Iska faida: loose coupling milti hai, testing easy hoti hai (mock inject kar sakte ho), code maintainable rehta hai. ASP.NET Core me built-in DI container hai — services Program.cs me register hoti hain (<code>AddScoped</code>, <code>AddSingleton</code>, <code>AddTransient</code>), aur constructor me inject hoti hain.</div>
+  </div>
+
+  <div class="iq">
+    <div class="iq-q">Q7: [ValidateAntiForgeryToken] kyun use karte hain?</div>
+    <div class="iq-a"><strong>Answer:</strong> Ye CSRF (Cross-Site Request Forgery) attacks se protect karta hai. CSRF me ek malicious website user ke browser se aapki site pe forged POST request bhejti hai. [ValidateAntiForgeryToken] ek hidden token form me inject karta hai, aur POST receive hone pe verify karta hai. Agar token match nahi kiya — request reject. Hamesha POST actions pe ye lagana chahiye.</div>
+  </div>
+
+  <div class="iq">
+    <div class="iq-q">Q8: ViewModel aur Model me kya fark hai?</div>
+    <div class="iq-a"><strong>Answer:</strong> Model domain entity hai — database table represent karta hai, sab properties hoti hain. ViewModel View-specific class hai — sirf wo properties jo View ko chahiye hoti hain. ViewModel use karne ke reasons: Security (over-posting attacks se bachao — user extra fields submit na kar sake), Flexibility (View ko ek se zyada models ka data chahiye ho tab bhi ViewModel me combine kar sakte ho), Separation (View aur database schema alag rehte hain).</div>
+  </div>
+
+  <h3>Quick Reference Table</h3>
+  <table class="gtable">
+    <tr><th>Concept</th><th>Ek Line Summary</th></tr>
+    <tr><td><code>IActionResult</code></td><td>Controller methods ka return type — View, Redirect, JSON, NotFound sab encapsulate karta hai</td></tr>
+    <tr><td>Routing</td><td>URL ko Controller + Action se map karta hai — conventional ya attribute routing</td></tr>
+    <tr><td>Tag Helpers</td><td>Razor me HTML attributes like <code>asp-for</code>, <code>asp-action</code> — strongly typed URLs banate hain</td></tr>
+    <tr><td>Scaffold</td><td>Visual Studio/CLI se automatically CRUD pages generate karo — boilerplate code</td></tr>
+    <tr><td>Middleware</td><td>Request/Response pipeline me kaam karta hai — har request se guzarta hai</td></tr>
+    <tr><td>Filters</td><td>Actions se pehle/baad code run karo — Authorization, Logging, Exception handling</td></tr>
+    <tr><td>Partial View</td><td>Reusable UI fragment — header, card, form section</td></tr>
+    <tr><td>View Component</td><td>Partial view + logic + DI — complex reusable UI blocks</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 13 — REAL PROJECT FLOW
+══════════════════════════════════ -->
+<div id="s13" class="section">
+  <h2>🏗️ Real <span class="hl">Project</span> Flow</h2>
+  <p class="section-sub">Student Management System — end-to-end complete flow jisme sab cheezein connect hoti hain</p>
+
+  <h3>Project Architecture Overview</h3>
+  <div class="flow">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:12px;font-weight:600;text-transform:uppercase">Student Management System — Layer Diagram</div>
+    <div class="flow-row">
+      <div class="fbox user">👤 Browser</div>
+      <div class="farr">HTTP</div>
+      <div class="fbox mw">Middleware<br><span style="font-size:11px;opacity:.7">Auth, Logging, HTTPS</span></div>
+      <div class="farr">→</div>
+      <div class="fbox ctrl">Controllers<br><span style="font-size:11px;opacity:.7">Students, Account</span></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;padding-right:80px;color:var(--muted);font-size:18px;padding:4px 80px">↕</div>
+    <div class="flow-row" style="justify-content:flex-end">
+      <div class="fbox view">Views<br><span style="font-size:11px;opacity:.7">Razor .cshtml</span></div>
+      <div class="farr">←</div>
+      <div class="fbox ctrl">Services<br><span style="font-size:11px;opacity:.7">IStudentService</span></div>
+      <div class="farr">↔</div>
+      <div class="fbox db">EF Core → SQL<br><span style="font-size:11px;opacity:.7">AppDbContext</span></div>
+    </div>
+  </div>
+
+  <h3>Real Scenario: Student Add karna — Complete End-to-End</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="snum b">1</div>
+      <div>
+        <div class="slabel"><span class="pill pill-get">GET</span> User ne /Students/Create kholha</div>
+        <div class="sdesc">Browser GET request → Router → <code>StudentsController.Create()</code> → <code>return View()</code> → Create.cshtml render → empty form browser me</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="snum g">2</div>
+      <div>
+        <div class="slabel">User ne form fill kiya</div>
+        <div class="sdesc">Name, Email, Age fill kiya. Client-side validation (jQuery) ne turant check kiya — format sahi hai ya nahi</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="snum a">3</div>
+      <div>
+        <div class="slabel"><span class="pill pill-post">POST</span> Submit button click kiya</div>
+        <div class="sdesc">Browser POST /Students/Create request bheja — form data request body me, CSRF token ke saath</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="snum b">4</div>
+      <div>
+        <div class="slabel">Model Binding hua</div>
+        <div class="sdesc">ASP.NET ne form fields ko automatically <code>Student</code> object me map kiya: <code>name="Name"</code> → <code>student.Name</code></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="snum r">5</div>
+      <div>
+        <div class="slabel">Server-side Validation</div>
+        <div class="sdesc"><code>ModelState.IsValid</code> ne sab Data Annotations check kiye — [Required], [EmailAddress], [Range]. Fail hua to form dobara errors ke saath dikh jaata hai</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="snum p">6</div>
+      <div>
+        <div class="slabel">Service Layer me gaya</div>
+        <div class="sdesc"><code>_studentService.CreateAsync(student)</code> call hua — business logic chali (e.g., email duplicate check)</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="snum g">7</div>
+      <div>
+        <div class="slabel">Database me Save</div>
+        <div class="sdesc"><code>_context.Students.AddAsync(student)</code> + <code>SaveChangesAsync()</code> → EF Core ne SQL INSERT execute kiya</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="snum b">8</div>
+      <div>
+        <div class="slabel">PRG Redirect</div>
+        <div class="sdesc"><code>TempData["Success"] = "..."</code> set karke <code>RedirectToAction("Index")</code> — browser GET /Students pe redirect hua</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="snum g">9</div>
+      <div>
+        <div class="slabel">Index Page Load</div>
+        <div class="sdesc">Naya student list me dikh raha hai, success message TempData se render hua — user ko confirmation mili</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Complete Project ke Sab Files</h3>
+  <div class="code-wrap">
+    <div class="code-label">Models/Student.cs + Models/Course.cs — Relationships</div>
+    <pre><code><span class="k">public class</span> <span class="t">Student</span>
+<span class="n">{</span>
+    <span class="k">public int</span> <span class="n">Id { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="at">[Required, StringLength(100)]</span> <span class="k">public string</span> <span class="n">Name { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="at">[Required, EmailAddress]</span>     <span class="k">public string</span> <span class="n">Email { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="at">[Range(16, 35)]</span>              <span class="k">public int</span> <span class="n">Age { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="k">public DateTime</span> <span class="n">EnrollmentDate { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="k">public int</span> <span class="n">CourseId { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="k">public</span> <span class="t">Course</span><span class="n">? Course { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }  </span><span class="c">// Navigation property</span>
+<span class="n">}</span>
+
+<span class="k">public class</span> <span class="t">Course</span>
+<span class="n">{</span>
+    <span class="k">public int</span> <span class="n">Id { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="at">[Required]</span> <span class="k">public string</span> <span class="n">Name { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; }</span>
+    <span class="k">public</span> <span class="t">ICollection</span><span class="n">&lt;</span><span class="t">Student</span><span class="n">&gt; Students { </span><span class="k">get</span><span class="n">; </span><span class="k">set</span><span class="n">; } = </span><span class="k">new</span><span class="n">();</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Complete StudentsController.cs — Production Ready</div>
+    <pre><code><span class="at">[Authorize]</span>  <span class="c">// Pura controller — login required</span>
+<span class="k">public class</span> <span class="t">StudentsController</span> <span class="n">: </span><span class="t">Controller</span>
+<span class="n">{</span>
+    <span class="k">private readonly</span> <span class="t">IStudentService</span> <span class="n">_service;</span>
+    <span class="k">private readonly</span> <span class="t">ILogger</span><span class="n">&lt;</span><span class="t">StudentsController</span><span class="n">&gt; _logger;</span>
+
+    <span class="k">public</span> <span class="t">StudentsController</span><span class="n">(</span><span class="t">IStudentService</span> <span class="n">service,</span>
+        <span class="t">ILogger</span><span class="n">&lt;</span><span class="t">StudentsController</span><span class="n">&gt; logger)</span>
+    <span class="n">{</span>
+        <span class="n">_service = service;</span>
+        <span class="n">_logger = logger;</span>
+    <span class="n">}</span>
+
+    <span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Index</span><span class="n">()</span>
+        <span class="k">=&gt;</span> <span class="m">View</span><span class="n">(</span><span class="k">await</span> <span class="n">_service.</span><span class="m">GetAllAsync</span><span class="n">());</span>
+
+    <span class="k">public</span> <span class="t">IActionResult</span> <span class="m">Create</span><span class="n">() =&gt; </span><span class="m">View</span><span class="n">();</span>
+
+    <span class="at">[HttpPost, ValidateAntiForgeryToken]</span>
+    <span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">Create</span><span class="n">(</span><span class="t">StudentCreateViewModel</span> <span class="n">vm)</span>
+    <span class="n">{</span>
+        <span class="k">if</span> <span class="n">(!ModelState.IsValid) </span><span class="k">return</span> <span class="m">View</span><span class="n">(vm);</span>
+        <span class="k">try</span>
+        <span class="n">{</span>
+            <span class="k">await</span> <span class="n">_service.</span><span class="m">CreateAsync</span><span class="n">(vm);</span>
+            <span class="n">TempData[</span><span class="s">"Success"</span><span class="n">] = </span><span class="s">"Student added successfully!"</span><span class="n">;</span>
+            <span class="k">return</span> <span class="m">RedirectToAction</span><span class="n">(nameof(Index));</span>
+        <span class="n">}</span>
+        <span class="k">catch</span> <span class="n">(</span><span class="t">Exception</span> <span class="n">ex)</span>
+        <span class="n">{</span>
+            <span class="n">_logger.</span><span class="m">LogError</span><span class="n">(ex, </span><span class="s">"Error creating student"</span><span class="n">);</span>
+            <span class="n">ModelState.</span><span class="m">AddModelError</span><span class="n">(</span><span class="s">""</span><span class="n">, </span><span class="s">"Save karne me error aaya"</span><span class="n">);</span>
+            <span class="k">return</span> <span class="m">View</span><span class="n">(vm);</span>
+        <span class="n">}</span>
+    <span class="n">}</span>
+
+    <span class="at">[Authorize(Roles = "Admin")]</span>  <span class="c">// Sirf Admin delete kar sakta hai</span>
+    <span class="at">[HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]</span>
+    <span class="k">public async</span> <span class="t">Task</span><span class="n">&lt;</span><span class="t">IActionResult</span><span class="n">&gt; </span><span class="m">DeleteConfirmed</span><span class="n">(</span><span class="k">int</span> <span class="n">id)</span>
+    <span class="n">{</span>
+        <span class="k">await</span> <span class="n">_service.</span><span class="m">DeleteAsync</span><span class="n">(id);</span>
+        <span class="n">TempData[</span><span class="s">"Success"</span><span class="n">] = </span><span class="s">"Deleted!"</span><span class="n">;</span>
+        <span class="k">return</span> <span class="m">RedirectToAction</span><span class="n">(nameof(Index));</span>
+    <span class="n">}</span>
+<span class="n">}</span></code></pre>
+  </div>
+
+  <div class="tip tip-green">
+    🎓 <strong>Tumhari Learning Journey:</strong> Ye guide complete karne ke baad tum:</div>
+  <div class="vcards">
+    <div class="vcard" style="border-color:var(--green)"><div class="vcard-title" style="color:var(--green)">✅ Real Project Build Kar Sakte Ho</div><div class="vcard-desc">Student Management, Blog, Job Portal — CRUD, Auth, DB sab aata hai</div></div>
+    <div class="vcard" style="border-color:var(--blue)"><div class="vcard-title" style="color:var(--blue)">✅ Interview me Confidently Explain Kar Sakte Ho</div><div class="vcard-desc">MVC lifecycle, DI, EF Core, Validation — sab clear hai</div></div>
+    <div class="vcard" style="border-color:var(--purple)"><div class="vcard-title" style="color:var(--purple)">✅ Clean Code Likhte Ho</div><div class="vcard-desc">Service layer, ViewModel, Async/Await, Proper routing</div></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+</div><!-- /app -->
+
+<script>
+const sections = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13'];
+const labels = ['MVC','Setup','Controllers','Views','Models','CRUD','Forms','EF Core','Advanced','Auth','Best Practices','Interview','Real Project'];
+
+function show(id) {
+  sections.forEach(s => {
+    const el = document.getElementById(s);
+    if(el) el.classList.toggle('active', s === id);
+  });
+  document.querySelectorAll('.nav-item').forEach((item,i) => {
+    item.classList.toggle('active', sections[i] === id);
+  });
+  document.querySelectorAll('.mob-btn').forEach((btn,i) => {
+    btn.classList.toggle('active', sections[i] === id);
+  });
+  window.scrollTo(0,0);
+}
+
+// Build mobile nav
+const mobNav = document.getElementById('mobNav');
+labels.forEach((label, i) => {
+  const btn = document.createElement('div');
+  btn.className = 'mob-btn' + (i === 0 ? ' active' : '');
+  btn.textContent = label;
+  btn.onclick = () => show(sections[i]);
+  mobNav.appendChild(btn);
+});
+</script>
+</body>
+</html>
